@@ -1,0 +1,119 @@
+# He Watches: the single source of truth for every coordinate.
+# Build scripts read this file directly. Datapack functions never hardcode a
+# coordinate: a build step (added with the core systems) generates them from here.
+#
+# Conventions
+#   - Coordinates are block coordinates [x, y, z], integers.
+#   - Boxes are inclusive: min and max are both inside the box.
+#   - dimension defaults to minecraft:overworld when omitted.
+#   - ALL VALUES BELOW ARE PLACEHOLDERS until the seed is chosen (Phase 1, step 3).
+
+minecraft_version: "1.21.11"
+
+gdmc:
+  host: "http://localhost:9000"
+
+world:
+  seed: 0                 # placeholder, chosen on Chunkbase (Java 1.21.11)
+  spawn: [0, 64, 0]
+
+# Values injected into lore at build time. Keep the real ones out of git:
+# put them in config/world.local.yaml (gitignored), which overrides this block.
+placeholders:
+  PLAYER: "Player"        # her exact username (case-sensitive)
+  DOMAIN: "example.com"   # the website address
+
+# Every built location. `origin` is the anchor the build script works from.
+# `bounds` is the region the build script clears before building (idempotency).
+# `rng_seed` makes decay and clutter identical on every rerun.
+# `lore_coords` (optional) is the point quoted in a book as [X] [Y] [Z].
+locations:
+  commune:                # Act 1, Harrow's Rest
+    origin: [100, 64, 100]
+    bounds: { min: [60, 50, 60], max: [140, 90, 140] }
+    rng_seed: 1001
+
+  lab:                    # Act 2, Meridian Institute ("the Gray Place")
+    origin: [800, 64, 200]
+    bounds: { min: [760, 30, 160], max: [840, 90, 240] }
+    rng_seed: 2001
+    lore_coords: [800, 64, 200]    # quoted in W-05
+
+  camp:                   # Act 3, Subject 12's camp
+    origin: [1500, 110, -400]
+    bounds: { min: [1480, 100, -420], max: [1520, 130, -380] }
+    rng_seed: 3001
+    lore_coords: [1500, 110, -400] # quoted in X-04
+
+  outpost:                # Act 4, M-06 Marrow's Confession
+    origin: [1800, 70, -900]
+    bounds: { min: [1790, 60, -910], max: [1810, 80, -890] }
+    rng_seed: 4001
+
+  ancient_city:           # Finale. origin = the heart, where G-36 and the Threshold go
+    origin: [2000, -51, -1200]
+    bounds: { min: [1940, -60, -1260], max: [2060, -20, -1140] }
+    rng_seed: 5001
+
+  ruined_portal_1:        # near the road to the lab
+    origin: [500, 64, 150]
+    bounds: { min: [490, 60, 140], max: [510, 80, 160] }
+    rng_seed: 4101
+  ruined_portal_2:        # near the camp
+    origin: [1400, 90, -350]
+    bounds: { min: [1390, 85, -360], max: [1410, 105, -340] }
+    rng_seed: 4102
+  ruined_portal_3:        # on the way to the Ancient City
+    origin: [1900, 70, -1000]
+    bounds: { min: [1890, 65, -1010], max: [1910, 85, -990] }
+    rng_seed: 4103
+
+  nether_note:            # X-05, near a ruined portal in the Nether
+    dimension: minecraft:the_nether
+    origin: [100, 70, 25]
+    bounds: { min: [90, 65, 15], max: [110, 85, 35] }
+    rng_seed: 4201
+
+# Area triggers. Each zone is an inclusive box. `fires` names the doc ID(s)
+# it drives, so the datapack function names match (e.g. trigger/c-01).
+# `location` is informational: it says which build owns the zone.
+trigger_zones:
+  - id: commune_enter
+    location: commune
+    fires: [B-06]
+    box: { min: [80, 60, 80], max: [120, 80, 120] }
+
+  - id: wren_house
+    location: commune
+    fires: [B-04]
+    box: { min: [104, 64, 96], max: [110, 72, 102] }
+
+  - id: graveyard
+    location: commune
+    fires: [B-05]
+    box: { min: [124, 63, 110], max: [134, 70, 122] }
+
+  - id: lab_gate
+    location: lab
+    fires: [B-08]
+    box: { min: [795, 63, 238], max: [805, 70, 242] }
+
+  - id: lab_enter
+    location: lab
+    fires: [C-01]
+    box: { min: [790, 55, 220], max: [810, 70, 235] }
+
+  - id: containment_b
+    location: lab
+    fires: [B-09]
+    box: { min: [770, 40, 170], max: [780, 48, 180] }
+
+  - id: camp_arrive
+    location: camp
+    fires: [C-05]
+    box: { min: [1485, 105, -415], max: [1515, 125, -385] }
+
+  - id: s12_tent
+    location: camp
+    fires: [B-12]
+    box: { min: [1498, 110, -402], max: [1503, 114, -397] }

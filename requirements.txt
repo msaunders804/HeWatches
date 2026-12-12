@@ -1,0 +1,5 @@
+# Build-time only. Nothing here ships in the final world.
+# Pin exact versions with `pip freeze` once the smoke test passes on the dev machine.
+gdpc
+requests
+PyYAML

@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Minecraft worlds and exports (the world is build output, never committed)
+saves/
+world/
+worlds/
+*.zip
+
+# Local-only overrides (real player name, domain, etc.)
+config/*.local.yaml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

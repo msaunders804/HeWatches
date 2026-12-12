@@ -14,7 +14,7 @@ gdmc:
   host: "http://localhost:9000"
 
 world:
-  seed: 0                 # placeholder, chosen on Chunkbase (Java 1.21.11)
+  seed: -237052265226582530   # chosen on Chunkbase (Java 1.21.11), Dec 12
   spawn: [0, 64, 0]
 
 # Values injected into lore at build time. Keep the real ones out of git:
@@ -51,8 +51,28 @@ locations:
     rng_seed: 4001
 
   ancient_city:           # Finale. origin = the heart, where G-36 and the Threshold go
-    origin: [2000, -51, -1200]
-    bounds: { min: [1940, -60, -1260], max: [2060, -20, -1140] }
+    # Confirmed in-game Dec 12: /locate gives -3344 ~ -528 (Chunkbase said -3336, -520).
+    # Origin = the heart: standing spot (feet) on the frame's raised base, just east
+    # of the big deepslate frame. The frame faces east (+X).
+    # Surveyed via GDMC-HTTP Dec 12:
+    #   - reinforced deepslate frame: plane x=-3344, z -539..-518, y -35..-28
+    #   - frame base (walkable, top block y=-36): x -3346..-3342, z -544..-514
+    #   - east of it the heart steps down in terraces (y -44 to -47) to the
+    #     city floor (top block about y -51). Clear headroom of 15+ above y=-36
+    #     runs east to about x=-3325; the cave roof drops past x=-3312.
+    # PROPOSED (not built): a new deck at the frame-base level, extending east,
+    # with the Threshold standing on it. Built by the arena script in Phase 2.
+    origin: [-3342, -35, -529]
+    facing: east
+    floor_y: -50          # feet Y on the main city floor
+    platform:             # proposed deck; top surface y=-36, same as the frame base
+      box: { min: [-3341, -36, -540], max: [-3320, -36, -517] }
+    threshold:            # proposed: bottom-centre block of the Ribcage (copper row)
+      base_center: [-3332, -35, -529]   # spans z -532..-526, top row at y -23
+      plane: x            # stands in the plane x=-3332, faces east and west
+    # Bounds = the deck and the air above it only, so a clearing build cannot
+    # touch the rest of the city. Supports and stairs below are added, never cleared.
+    bounds: { min: [-3341, -36, -540], max: [-3320, -21, -517] }
     rng_seed: 5001
 
   ruined_portal_1:        # near the road to the lab

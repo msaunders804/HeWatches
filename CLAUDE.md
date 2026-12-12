@@ -67,6 +67,8 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 
 ## Current plan
 
+**Progress and next steps are logged in `docs/devlog.md`.** Read its newest entry at the start of each session, and add an entry at the end.
+
 **Phase 1: Foundation (Dec 12 to 20)**
 1. Repo scaffold, `requirements.txt`, `.gitignore`, config schema.
 2. Smoke test: a script that places one block next to the player via GDPC.

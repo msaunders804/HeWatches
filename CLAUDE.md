@@ -28,8 +28,12 @@ If the docs and this file disagree, ask before proceeding.
 ## Machines and workflow
 
 - **Laptop:** where most code is written. Push to GitHub.
-- **Dev machine (the gift computer):** Windows. Game directory `C:\MinecraftDev` (a Fabric 1.21.11 launcher installation). This repo is cloned at `C:\MinecraftDev\HeWatches`. Pull, then run build scripts or `/reload` in-game.
-- The world's `datapacks` folder and the game's `resourcepacks` folder are directory junctions pointing at `datapack/` and `resourcepack/` in this repo, so `/reload` picks up datapack edits.
+- **Dev machine (the gift computer):** Windows. Game directory `C:\MinecraftDev` (the official launcher's Fabric 1.21.11 installation, with its Game Directory set there): `saves\`, `mods\` (GDMC-HTTP) and `resourcepacks\` live under it. This repo is cloned at `C:\MinecraftDev\HeWatchesRepo`. `C:\MinecraftDev\HeWatches` is an unrelated pre-existing folder: never touch it. Pull, then run build scripts or `/reload` in-game.
+- Directory junctions link the packs into the game, so `/reload` picks up datapack edits:
+  - `C:\MinecraftDev\saves\<world>\datapacks\hewatches` → `C:\MinecraftDev\HeWatchesRepo\datapack`
+  - `C:\MinecraftDev\resourcepacks\hewatches` → `C:\MinecraftDev\HeWatchesRepo\resourcepack`
+  - Create with `cmd /c mklink /J <link> <target>` (no admin needed). Remove a junction with `rmdir <link>`, which never deletes the target.
+- **Dev machine setup notes:** the Python venv is `.venv\` in the repo (`.\.venv\Scripts\Activate.ps1`; the PowerShell execution policy is set to `RemoteSigned` for the current user). Git uses HTTPS with the GitHub CLI as its credential helper (`gh auth setup-git`), because Git Credential Manager failed with SSL errors there.
 - Build scripts can only run on the dev machine. Code written on the laptop is untested until pulled there, so work in small batches: one system or one location at a time.
 
 ## Repo layout

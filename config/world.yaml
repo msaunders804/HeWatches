@@ -16,7 +16,7 @@ gdmc:
 
 world:
   seed: -237052265226582530   # chosen on Chunkbase (Java 1.21.11), Dec 12
-  spawn: [-3439, 97, 293]   # provisional: near the commune; set when Act 1 is built
+  spawn: [-3445, 93, 360]   # proposed: the spawn ruin, about 40 blocks south of the commune's south gate
 
 # Values injected into lore at build time. Keep the real ones out of git:
 # put them in config/world.local.yaml (gitignored), which overrides this block.
@@ -36,7 +36,13 @@ mimic:
   lifetime_seconds: 60    # vanishes on its own after this long
   # Named appearance spots, each becomes function hewatches:mimic/at/<id>.
   # Added with each location's build (the ridge, the hallway, the window...).
-  points: []
+  points:
+    - id: ridge            # "the ridge past the wheat" (W-02, W-04): seen from the wheat and the graveyard, ~56 blocks
+      pos: [-3544, 99, 332]
+      note: the ridge past the wheat
+    - id: spawn_watch      # first sighting, behind her at spawn (G-03 faces away from it), ~45 blocks
+      pos: [-3463, 114, 401]
+      note: behind the spawn ruin
 
 # Every built location. `origin` is the anchor the build script works from.
 # `bounds` is the region the build script clears before building (idempotency).
@@ -54,8 +60,43 @@ locations:
     #     (drops to y 69): fence it, or use it (a burn pit?)
     #   - a surface lava pool at x -3455..-3443, z 323..331, y 88 to 90
     origin: [-3439, 97, 293]
-    bounds: { min: [-3479, 85, 253], max: [-3399, 125, 333] }
+    bounds: { min: [-3510, 85, 250], max: [-3399, 125, 335] }
     rng_seed: 1001
+    # LAYOUT, proposed Dec 13 (not built). Footprints are [x, z] corners,
+    # inclusive; the build reads ground height itself. Doors face the square
+    # unless noted. Flow: spawn (south) -> south gate -> square -> north gate
+    # -> road to the lab (north).
+    layout:
+      wall:        { min: [-3472, 270], max: [-3404, 318] }   # palisade, one block thick
+      gates:
+        south: [-3439, 318]     # G-05 gate sign; the way in from spawn
+        north: [-3430, 270]     # the way out to the lab
+        west:  [-3472, 295]     # to the wheat and the graveyard
+      square:      { min: [-3445, 295], max: [-3433, 305] }   # G-06 rules board, well
+      chapel:      { min: [-3443, 278], max: [-3435, 292] }   # on the mound; W-03 lectern, G-10, G-12; door south
+      elders_hall: { min: [-3462, 296], max: [-3452, 304] }   # W-05, G-11; door east
+      schoolhouse: { min: [-3425, 297], max: [-3417, 303] }   # W-01, G-09; door west
+      wren_house:  { min: [-3423, 282], max: [-3417, 288] }   # two floors; W-02 below, W-04 upstairs; the creaking third stair (B-04)
+      burned:                                                 # the gray came over the north wall (W-04)
+        moller: { min: [-3465, 274], max: [-3459, 279] }
+        abel:   { min: [-3453, 274], max: [-3447, 279] }
+        pruitt: { min: [-3418, 273], max: [-3412, 278] }
+      houses:                                                 # empty homes (Tomas, Mira, others)
+        a: { min: [-3466, 286], max: [-3460, 292] }
+        b: { min: [-3466, 309], max: [-3460, 315] }           # ground slopes (y 89 to 92): needs a foundation
+        c: { min: [-3420, 309], max: [-3414, 315] }
+        d: { min: [-3412, 297], max: [-3406, 303] }
+      scorch_east_wall: [-3404, 290]                          # G-08, scorched blocks on the east wall
+      graveyard:   { min: [-3496, 304], max: [-3478, 318] }   # outside the west wall; G-14; 15 fresh graves and more
+      wheat:       { min: [-3505, 278], max: [-3478, 300] }   # outside the west wall, toward the ridge
+      path_out:    [-3430, 262]                               # W-06, just outside the north gate
+      road_signs:                                             # along the road north to the lab
+        G-17: [-3430, 250]
+        G-18: [-3428, 215]
+        G-19: [-3420, 175]
+      spawn_ruin:  { min: [-3450, 355], max: [-3440, 365] }   # where she wakes; G-01 to G-04
+      fill_lava:   { min: [-3455, 323], max: [-3443, 331] }   # lava pool on the path from spawn: fill it
+      fence_pit:   { min: [-3469, 243], max: [-3453, 269] }   # the pit north-west of the wall: fence it
 
   lab:                    # Act 2, Meridian Institute ("the Gray Place")
     # Chosen Dec 13, surveyed via GDMC-HTTP. Built INTO the mountain:
@@ -163,17 +204,17 @@ trigger_zones:
   - id: commune_enter
     location: commune
     fires: [B-06]
-    box: { min: [-3459, 93, 273], max: [-3419, 113, 313] }   # provisional
+    box: { min: [-3472, 86, 270], max: [-3404, 112, 318] }   # the wall's footprint
 
   - id: wren_house
     location: commune
     fires: [B-04]
-    box: { min: [-3435, 97, 289], max: [-3429, 105, 295] }   # provisional: moves with the house
+    box: { min: [-3422, 96, 283], max: [-3418, 104, 287] }   # inside Wren's house (layout.wren_house)
 
   - id: graveyard
     location: commune
     fires: [B-05]
-    box: { min: [-3415, 94, 303], max: [-3405, 101, 315] }   # provisional: moves with the graveyard
+    box: { min: [-3496, 86, 304], max: [-3478, 96, 318] }    # layout.graveyard
 
   - id: lab_gate
     location: lab

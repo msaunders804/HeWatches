@@ -16,3 +16,6 @@ config/*.local.yaml
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Blockout undo snapshots (local, per machine)
+build/.snapshots/

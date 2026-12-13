@@ -47,8 +47,13 @@ Newest entry first. Each entry records where things stand and what to do next, s
   - **Decided:** M-02 title is now "Containment Procedures, R-1" (the old one was 35 characters). X-03 is a one-page book on a lectern, signed "Archive Terminal". Docs updated.
   - Not yet: G-31 strikethrough on the sign; an in-game read-through of the books and signs (`give_lore.py --books`, `--signs` in hwtest).
 
+- **Commune layout approved and blocked out in `hwseed`.** Layout lives in `locations.commune.layout` (wall with south/north/west gates, square, chapel on the mound, elders' hall, schoolhouse, Wren's house, three burned houses by the north wall, four empty houses, wheat and graveyard outside the west gate, spawn ruin about 60 blocks south, lava pool to fill, pit to fence, W-06 and road signs G-17 to G-19 north). Mimic points `ridge` (-3544 99 332, seen from wheat and graveyard at ~56 blocks) and `spawn_watch` (-3463 114 401, behind spawn). World spawn moved to the spawn ruin (-3445 93 360). Commune zones now match the layout.
+  - Mimic sightlines are kept within 60 blocks: a player-sized entity stops rendering at about 64 blocks at default settings.
+  - `build/commune_blockout.py` places colored outlines and labelled posts from config and snapshots every replaced block to `build/.snapshots/` (gitignored); `--undo` restores them. **The blockout is still in hwseed**: undo it before the real build places anything in the same spots.
+  - World backup: `saves\hwseed_backup_dec13` (copied while the game was open; singleplayer has no save-all, the game saves when paused).
+
 ### Next session
-1. Phase 2 starts early: **Act 1 commune**, end to end (target Dec 26). Lore step is done; next is the commune build script, one building at a time.
+1. **Commune build script, one building at a time** (target Dec 26): ground prep (clear trees in bounds, fill the lava pool, fence the pit), the wall and gates, then chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
 2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
 3. Before packaging: regenerate zones and Mimic points without `--test`.
 

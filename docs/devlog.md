@@ -36,7 +36,20 @@ Newest entry first. Each entry records where things stand and what to do next, s
   - Debug: `debug/line {id:"c-05"}` plays one line; `debug/lines_all` previews every chat line, 3 s apart.
   - Tip: parse-check commands through GDMC-HTTP without running them by prefixing `execute if entity @e[tag=hw_never_exists] run`.
 
+- **Core system 3 built and tested: the Mimic.** `build/gen_mimic.py` generates it from `mimic` in config: a mannequin using a built-in default skin (she plays with a default skin; Steve is the stand-in until hers is confirmed with F5), appears only beyond 30 blocks and when none exists, turns to face her, vanishes within 20 blocks or after 60 s (dropped out of the world, no death puff). Points in `mimic.points` become `mimic/at/<id>`; test point `test_far` in `config/test.yaml`. Debug: `debug/mimic_spawn`, `debug/mimic_kill`.
+- **Core system 4 built and tested: mercy detection.** `mercy/begin` (run positioned at the start spot) summons Azrael, a NoAI Warden, walked toward the nearest player by tp at 1.6 blocks/s, stopping at 3. Every tick it checks health below baseline or HurtTime > 0: any harm (melee, arrows, lava, fire...) or its disappearance is an attack. 9 s window. Release calls `mercy/on_release` (plays C-11 for now); an attack turns its AI on, angers it at the player and calls `mercy/on_attack`. Debug: `debug/mercy_test`, `debug/mercy_reset`.
+  - Gotchas found: a Warden anger suspect must be written with its uuid in one go (built in storage first); a Warden with no valid target burrows away, so Azrael gets a near-permanent `dig_cooldown` brain memory. Wardens never target Creative players.
+  - Legs animate while the datapack moves it.
+  - **Decided:** she may move or back away during the approach; only harming it fails. Story bible updated.
+  - Not built yet (endings system): walking through the Threshold, the boss fight tuning, title cards, the Loop.
+- **All four Phase 1 core systems are done (Dec 13), a week ahead of the Dec 20 target.**
+
 ### Next session
+1. Phase 2 starts early: **Act 1 commune**, end to end (target Dec 26). First: the lore build step (split `docs/03` into `lore/<ID>.txt`, convert to books and signs), then the commune build script.
+2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
+3. Before packaging: regenerate zones and Mimic points without `--test`.
+
+### Superseded next steps
 1. Core system 3: the Mimic (mannequin with her skin from the resource pack). Prove the skin works offline early.
 3. Core system 4: mercy detection. Aim to reach the Mimic and mercy by Dec 16 to 17; Phase 1 ends Dec 20.
 4. Open: should Azrael step out of the ancient frame in the finale? Physical gift dossier still open.

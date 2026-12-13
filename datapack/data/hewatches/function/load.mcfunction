@@ -7,6 +7,11 @@ scoreboard objectives add story dummy
 scoreboard objectives add hw_flag dummy
 # Debug toggles, e.g. #zones (1 = show zone names and corners).
 scoreboard objectives add hw_debug dummy
+# Mercy: #mercy hw_state (1 approaching, 2 released, 3 attacked), #mercy hw_timer
+# (ticks left), hw_hp (Azrael's health x100 baseline, and scratch values).
+scoreboard objectives add hw_state dummy
+scoreboard objectives add hw_timer dummy
+scoreboard objectives add hw_hp dummy
 # Mimic lifetime in ticks, counts down to 0 (then it vanishes).
 scoreboard objectives add hw_life dummy
 # Debug coordinate readout (debug/coords_on).

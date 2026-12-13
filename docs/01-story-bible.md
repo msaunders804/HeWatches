@@ -319,7 +319,7 @@ Builds, lore and game logic all live as code in one git repo, and the world is t
 - **Names:** R-1, Azrael (the Believer's people call it the Rot), Wren, Dr. Elias Marrow, Subject 12. The player is Subject 13.
 - **Game mode:** survival. The hardest components are also stocked in a storage chest at Subject 12's camp as a fallback if she gets stuck.
 - **Keep inventory on death:** on.
-- **Mercy mechanic:** any attack counts, including arrows, tridents, lava and other indirect damage. She has to hold still for under 10 seconds.
+- **Mercy mechanic:** any attack counts, including arrows, tridents, lava and other indirect damage. The approach lasts under 10 seconds (9 in the build). She may move or back away: only harming it fails (decided Dec 13).
 - **Death in the finale:** she respawns as the next test subject (Subject 14) and tries again.
 - **Website hosting:** a new site on its own custom domain, with the files on a hidden page.
 

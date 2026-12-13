@@ -1,2 +1,2 @@
-# C-01: content not written yet (stub made by gen_zones.py).
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"C-01 fired (stub)",color:"gray"}]
+# C-01: enters the lab. Azrael's first words (silent through Act 1).
+function hewatches:line/c-01

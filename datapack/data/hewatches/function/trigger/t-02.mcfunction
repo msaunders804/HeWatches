@@ -1,2 +1,2 @@
-# T-02: content not written yet (stub made by gen_zones.py).
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"T-02 fired (stub)",color:"gray"}]
+# T-02 (test zone in hwtest, act 2+): a thought, then the stair creak 2 seconds later.
+function hewatches:trigger/b-04

@@ -1,2 +1,2 @@
-# B-09: content not written yet (stub made by gen_zones.py).
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"B-09 fired (stub)",color:"gray"}]
+# B-09: inside Containment B.
+function hewatches:line/b-09

@@ -61,6 +61,7 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 - **Story state** is one scoreboard objective for act and beat. All other scoreboard objectives are prefixed `hw_`.
 - **Every fire-once trigger has a flag** so it never repeats.
 - **Area triggers are generated.** Edit `trigger_zones` in `config/world.yaml`, then run `python build/gen_zones.py` (add `--test` for the flat test world's zones) and `/reload`. Never edit `datapack/.../function/zone/` by hand; trigger content goes in `function/trigger/<id>.mcfunction`.
+- **Chat lines, thoughts and dreams are generated from the docs.** `python build/gen_lines.py` reads the C and B tables in `docs/02-lore-plan.md` and writes `function/line/<id>.mcfunction` (never edit by hand). Triggers decide when a line plays and call `function hewatches:line/<id>`.
 - **Every system gets a debug function** to force or reset it (for example `hewatches:debug/mimic_spawn`).
 - **Two voices in chat, visually distinct:** Azrael (plain lowercase) and the player's intrusive thoughts (gray italic, no name).
 - **Never use em dashes in player-facing text.**

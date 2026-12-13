@@ -1,2 +1,2 @@
-# T-01: content not written yet (stub made by gen_zones.py).
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"T-01 fired (stub)",color:"gray"}]
+# T-01 (test zone in hwtest): an Azrael line.
+function hewatches:line/c-01

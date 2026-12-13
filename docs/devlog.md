@@ -29,9 +29,15 @@ Newest entry first. Each entry records where things stand and what to do next, s
   - Debug: `debug/story_show`, `debug/story_set {act:N,beat:N}`, `debug/story_reset`, `debug/zones_on|off|reset`, `debug/coords_on|off` (coordinates and yaw above the hotbar).
 - GDMC-HTTP notes: `/heightmap?type=...&x=&z=&dx=&dz=` works and is fast for site searches. Its `/commands` endpoint cannot run `function` (throws "This function should not run"): test functions by typing in chat.
 
+- **Core system 2 built and tested in `hwtest`: chat lines, thoughts and dreams.**
+  - `build/gen_lines.py` generates `function/line/<id>` for all 24 lines straight from `docs/02-lore-plan.md` (C-01 to C-13, with C-12 split into `c-12a` win and `c-12b` death; B thoughts and dreams). It refuses em dashes and placeholders.
+  - Azrael: plain white, no name, plus a faint low sculk shriek (the entity's tell). Thoughts: gray italic chat. Dreams: gray italic subtitle on screen (hooked to sleep later).
+  - Zone triggers wired: C-01, C-05, B-04 (plus a creak 2 s later, placeholder vanilla sound), B-05, B-08, B-09, B-12. B-06 toast is still a stub.
+  - Debug: `debug/line {id:"c-05"}` plays one line; `debug/lines_all` previews every chat line, 3 s apart.
+  - Tip: parse-check commands through GDMC-HTTP without running them by prefixing `execute if entity @e[tag=hw_never_exists] run`.
+
 ### Next session
-1. **Core system 2: chat lines and intrusive thoughts.** Azrael in plain lowercase, her thoughts in gray italic with no name. Replace the C and B trigger stubs.
-2. Core system 3: the Mimic (mannequin with her skin from the resource pack). Prove the skin works offline early.
+1. Core system 3: the Mimic (mannequin with her skin from the resource pack). Prove the skin works offline early.
 3. Core system 4: mercy detection. Aim to reach the Mimic and mercy by Dec 16 to 17; Phase 1 ends Dec 20.
 4. Open: should Azrael step out of the ancient frame in the finale? Physical gift dossier still open.
 

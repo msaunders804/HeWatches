@@ -1,2 +1,3 @@
-# B-04: content not written yet (stub made by gen_zones.py).
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"B-04 fired (stub)",color:"gray"}]
+# B-04: entering Wren's house. A thought, then the third stair creaks.
+function hewatches:line/b-04
+schedule function hewatches:fx/stair_creak 2s replace

@@ -57,8 +57,16 @@ Newest entry first. Each entry records where things stand and what to do next, s
 - **Commune wall and gates built in hwseed** (`python build/commune.py wall`), reviewed in-game: spruce log palisade 4 to 5 high following the terrain, 3-wide south, north and west gates under log lintels, a 9-column breach in the north wall, 13 scorched columns (dark oak, blackstone) on the east wall. Signs G-05 (south lintel), G-08 (inside the scorch), G-16 (inside the north wall by the breach).
   - Rerun-safe: ground height is read from the untouched blocks beside each wall column, so a rerun changes 0 blocks. It also repairs logs an older run sank into the ground and clears stray signs above or below each sign spot (an earlier run had left G-08 and G-16 doubled).
 
+- **Whole commune built in hwseed** (`python build/commune.py all`, 0 errors, a rerun changes 0 of 389,070 blocks). Backup first: `saves\hwseed_backup_dec13_wall`.
+  - Buildings: stone chapel (pews, altar, W-03 lectern, G-10, G-12) and elders' hall (long table, W-05 lectern, G-11); wood schoolhouse (desks, W-01, G-09); Wren's two-floor house (W-02 below, W-04 and her bed upstairs, the stairs with the creaking third step); 4 empty houses (beds, chests with a little loot, G-07 on house a); 3 burned houses by the north wall. Roof holes, broken windows, cobwebs.
+  - Square (paving, well, G-06 board, cold campfire), dirt paths gate to gate, door to square, to the graveyard, wheat, spawn ruin and north to G-17; W-06 on a lectern at the path out. Road signs G-17 to G-19 (G-19 fallen).
+  - Graveyard: fenced, 24 graves, the Mollers' row of six with G-14, one open grave. Wheat: untended field and scarecrow. Spawn ruin: broken walls, G-01 (faces her as she wakes), G-02, G-03 (only seen looking back), G-04 pointing north.
+  - Decay: sculk patches thickest by the north breach; animals in the area removed.
+  - Ground is read once and saved in `build/data/commune_ground.json` (committed); every step builds on it, which keeps reruns identical. Random choices that depend on the current block are seeded per column.
+  - G-13 and G-15 are placed late by `function hewatches:commune/late_signs` (debug: `debug/late_signs`, `debug/late_signs_remove`). G-15 is a `@p` selector the game resolves when placed (tested), so her name never enters the repo. **Not wired yet:** call it from the first Mimic sighting.
+
 ### Next session
-1. **Commune build script, one building at a time** (target Dec 26): chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
+1. **Playtest Act 1 in hwseed** and fix what the walk-through finds; wire the Mimic appearances (ridge, spawn_watch) and `commune/late_signs` to triggers; decide the road from G-17 to the lab.
 2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
 3. Before packaging: regenerate zones and Mimic points without `--test`.
 

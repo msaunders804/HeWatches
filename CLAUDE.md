@@ -66,6 +66,7 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 - **Area triggers are generated.** Edit `trigger_zones` in `config/world.yaml`, then run `python build/gen_zones.py` (add `--test` for the flat test world's zones) and `/reload`. Never edit `datapack/.../function/zone/` by hand; trigger content goes in `function/trigger/<id>.mcfunction`.
 - **Chat lines, thoughts and dreams are generated from the docs.** `python build/gen_lines.py` reads the C and B tables in `docs/02-lore-plan.md` and writes `function/line/<id>.mcfunction` (never edit by hand). Triggers decide when a line plays and call `function hewatches:line/<id>`.
 - **The Mimic's settings and appearance points live in config** (`mimic` in `config/world.yaml`). `python build/gen_mimic.py` (add `--test` for hwtest points) writes `function/mimic/gen/` and `function/mimic/at/<point>`; triggers call `function hewatches:mimic/at/<point>`. It uses a built-in default skin because she plays with one: set `mimic.skin` and `mimic.model` to match hers.
+- **The commune is built by `python build/commune.py all`** (steps listed in its docstring). It builds on the ground saved in `build/data/commune_ground.json`; delete that file only to re-read a fresh world.
 - **Every system gets a debug function** to force or reset it (for example `hewatches:debug/mimic_spawn`).
 - **Two voices in chat, visually distinct:** Azrael (plain lowercase) and the player's intrusive thoughts (gray italic, no name).
 - **Never use em dashes in player-facing text.**

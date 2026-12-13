@@ -54,9 +54,11 @@ Newest entry first. Each entry records where things stand and what to do next, s
 
 - **Commune style decided: a mix.** Stone for the Elders' buildings (chapel, elders' hall), wood for homes, school and wall.
 - **Commune ground prep done in hwseed** (`python build/commune.py ground`): blockout removed, 553 tree blocks cleared (68 trunks) in the wall area, wheat, graveyard and spawn ruin (whole trees only; overhanging branches from trees outside are kept), lava pool filled to ground level (y 92), 67 spruce fence posts on the pit rim. Shared GDMC helpers now in `build/hwgdmc.py`.
+- **Commune wall and gates built in hwseed** (`python build/commune.py wall`), reviewed in-game: spruce log palisade 4 to 5 high following the terrain, 3-wide south, north and west gates under log lintels, a 9-column breach in the north wall, 13 scorched columns (dark oak, blackstone) on the east wall. Signs G-05 (south lintel), G-08 (inside the scorch), G-16 (inside the north wall by the breach).
+  - Rerun-safe: ground height is read from the untouched blocks beside each wall column, so a rerun changes 0 blocks. It also repairs logs an older run sank into the ground and clears stray signs above or below each sign spot (an earlier run had left G-08 and G-16 doubled).
 
 ### Next session
-1. **Commune build script, one building at a time** (target Dec 26): the wall and gates, then chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
+1. **Commune build script, one building at a time** (target Dec 26): chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
 2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
 3. Before packaging: regenerate zones and Mimic points without `--test`.
 

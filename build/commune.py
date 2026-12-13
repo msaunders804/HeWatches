@@ -6,8 +6,9 @@ stone; the homes, school and wall are wood. It quietly shows who holds power.
 Run with the game open in hwseed. Every step is idempotent: rerunning it gives
 the same result. Back up the world before a step's first run.
     python build/commune.py ground     clear trees, fill the lava pool, fence the pit
+    python build/commune.py wall       log palisade, three gates, G-05, G-08, G-16
 
-Steps still to come: wall, chapel, elders_hall, schoolhouse, wren_house,
+Steps still to come: chapel, elders_hall, schoolhouse, wren_house,
 burned, houses, graveyard, wheat, spawn_ruin, decay, lore.
 """
 
@@ -18,6 +19,7 @@ import sys
 
 import hwconfig
 import hwgdmc as gd
+import lore
 
 CFG = hwconfig.load()
 COMMUNE = CFG["locations"]["commune"]
@@ -135,8 +137,128 @@ def step_ground() -> None:
     fill_lava()
     fence_pit()
 
+# ---------------------------------------------------------------- wall
 
-STEPS = {"ground": step_ground}
+WALL_MATERIALS = ("spruce_log", "dark_oak_log", "stripped_dark_oak_log", "blackstone",
+                  "spruce_wall_sign", "spruce_planks")
+NOT_GROUND = WALL_MATERIALS + ("air", "cave_air", "short_grass", "tall_grass", "fern", "large_fern", "bush",
+                               "dandelion", "poppy", "azure_bluet", "oxeye_daisy", "cornflower", "red_tulip",
+                               "orange_tulip", "white_tulip", "pink_tulip", "lily_of_the_valley", "spruce_fence",
+                               "sweet_berry_bush", "firefly_bush", "leaf_litter", "wildflowers")
+
+
+def wall_ring() -> list[tuple[int, int, str]]:
+    """Every wall column as (x, z, side), side = the outward direction."""
+    (x1, z1), (x2, z2) = LAYOUT["wall"]["min"], LAYOUT["wall"]["max"]
+    ring = []
+    for x in range(x1, x2 + 1):
+        ring += [(x, z1, "north"), (x, z2, "south")]
+    for z in range(z1 + 1, z2):
+        ring += [(x1, z, "west"), (x2, z, "east")]
+    return ring
+
+
+def natural_ground(cols) -> tuple[dict, dict]:
+    """Ground Y (top ground block) for each wall column, read from its untouched
+    neighbours either side, so reruns agree whatever the wall step left there.
+    Also returns the blocks read, to repair anything dug in by an earlier run."""
+    ring = set(cols)
+    xs = [c[0] for c in cols]; zs = [c[1] for c in cols]
+    blocks = gd.read_blocks(min(xs) - 1, 70, min(zs) - 1, max(xs) + 1, 125, max(zs) + 1, state=False)
+    top = {}
+    for (x, y, z), b in blocks.items():
+        name = b["id"].split(":")[-1]
+        if not name.endswith("leaves") and name not in NOT_GROUND and y > top.get((x, z), -999):
+            top[(x, z)] = y
+    ground = {}
+    for x, z in cols:
+        nbrs = [top[n] for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)) if n not in ring and n in top]
+        ground[(x, z)] = max(nbrs)
+    return ground, blocks
+
+
+def wall_sign(doc_id: str, x: int, y: int, z: int, facing: str) -> dict:
+    return {"x": x, "y": y, "z": z, "id": "minecraft:spruce_wall_sign", "state": {"facing": facing},
+            "data": lore.sign_nbt(lore.load(doc_id))}
+
+
+def step_wall() -> None:
+    rng = random.Random(SEED + 2)
+    ring = wall_ring()
+    ground, current = natural_ground([(x, z) for x, z, _ in ring])
+    top = {}      # (x, z) -> highest wall Y at that column
+    plan = {}     # (x, y, z) -> block dict (air included, so reruns clear old work)
+    gate_cols = {}
+    (wx1, wz1), (wx2, wz2) = LAYOUT["wall"]["min"], LAYOUT["wall"]["max"]
+    lintel = {}
+    for name, (gx, gz) in LAYOUT["gates"].items():
+        along_x = gz in (wz1, wz2)
+        cols = [((gx + d, gz) if along_x else (gx, gz + d)) for d in range(-2, 3)]
+        lintel[name] = max(ground[c] for c in cols) + 5
+        for d, c in zip(range(-2, 3), cols):
+            gate_cols[c] = (name, d)
+
+    breach = [(x, z) for x, z, s in ring if s == "north" and -3463 <= x <= -3455]
+    scx, scz = LAYOUT["scorch_east_wall"]
+    scorch = [(x, z) for x, z, s in ring if s == "east" and abs(z - scz) <= 6]
+
+    for x, z, side in ring:
+        g = ground[(x, z)]
+        h = 4 + (1 if rng.random() < 0.35 else 0)          # logs above ground
+        mat = lambda: "minecraft:spruce_log"
+        if (x, z) in breach:                                # the gray came over the north wall
+            h = rng.choice([0, 0, 1, 1, 2, 3])
+        if (x, z) in scorch:                                # where they burned the gray (G-08)
+            h = rng.choice([2, 3, 3, 4])
+            mat = lambda: rng.choice(["minecraft:dark_oak_log", "minecraft:stripped_dark_oak_log",
+                                      "minecraft:dark_oak_log", "minecraft:blackstone"])
+        if (x, z) in gate_cols:
+            name, d = gate_cols[(x, z)]
+            h = 0 if abs(d) <= 1 else lintel[name] - g      # 3-wide opening, posts up to the lintel
+        for y in range(g - 3, g + 1):                       # repair: wall blocks at or below ground
+            cur = current.get((x, y, z), {}).get("id", "").split(":")[-1]
+            if cur in WALL_MATERIALS or cur in ("air", "cave_air"):
+                plan[(x, y, z)] = {"x": x, "y": y, "z": z,
+                                   "id": "minecraft:grass_block" if y == g else "minecraft:dirt"}
+        for y in range(g + 1, g + 10):                      # the wall stands on the ground (g)
+            plan[(x, y, z)] = {"x": x, "y": y, "z": z, "id": mat() if y - g <= h else "minecraft:air"}
+        top[(x, z)] = g + h
+
+    signs = []
+    for name, (gx, gz) in LAYOUT["gates"].items():          # lintel across each gate
+        along_x = gz in (wz1, wz2)
+        cols = [((gx + d, gz) if along_x else (gx, gz + d)) for d in range(-2, 3)]
+        ly = lintel[name]
+        for c in cols:
+            plan[(c[0], ly, c[1])] = {"x": c[0], "y": ly, "z": c[1], "id": "minecraft:spruce_log",
+                                      "state": {"axis": "x" if along_x else "z"}}
+        if name == "south":                                 # G-05 hangs on the outside of the lintel
+            signs.append(wall_sign("G-05", gx, ly, gz + 1, "south"))
+
+    gx8 = LAYOUT["scorch_east_wall"][0]
+    gz8 = LAYOUT["scorch_east_wall"][1]
+    y8 = ground[(gx8, gz8)] + 2
+    plan[(gx8, y8, gz8)] = {"x": gx8, "y": y8, "z": gz8, "id": "minecraft:dark_oak_log"}
+    plan[(gx8, y8 - 1, gz8)] = {"x": gx8, "y": y8 - 1, "z": gz8, "id": "minecraft:dark_oak_log"}
+    signs.append(wall_sign("G-08", gx8 - 1, y8, gz8, "west"))   # inside face, by the scorched logs
+
+    x16, z16 = -3446, wz1                                   # G-16, inside the north wall, by the breach
+    y16 = ground[(x16, z16)] + 2
+    signs.append(wall_sign("G-16", x16, y16, z16 + 1, "south"))
+
+    for s in signs:                                         # clear stray signs left above or below by earlier runs
+        near = gd.read_blocks(s["x"], s["y"] - 6, s["z"], s["x"], s["y"] + 6, s["z"], state=False)
+        for (x, y, z), blk in near.items():
+            if y != s["y"] and blk["id"].endswith("_sign"):
+                plan[(x, y, z)] = {"x": x, "y": y, "z": z, "id": "minecraft:air"}
+
+    errs = gd.put_blocks(list(plan.values()))
+    errs += gd.put_blocks(signs)
+    print(f"  wall: {len(ring)} columns, gates {', '.join(LAYOUT['gates'])}, breach {len(breach)} columns on the north wall,"
+          f" scorched {len(scorch)} on the east wall; signs G-05, G-08, G-16; errors {errs}.")
+
+
+STEPS = {"ground": step_ground, "wall": step_wall}
 
 
 def main() -> None:

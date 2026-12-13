@@ -24,6 +24,20 @@ placeholders:
   PLAYER: "Player"        # her exact username (case-sensitive)
   DOMAIN: "example.com"   # the website address
 
+# The Mimic: a mannequin wearing her skin. She plays with a DEFAULT skin, so the
+# Mimic uses the same built-in texture (works offline, no file needed).
+# skin: steve, alex, ari, efe, kai, makena, noor, sunny or zuri. model: wide or slim.
+# Check hers in-game (F5 for third person) and set both to match.
+mimic:
+  skin: steve             # stand-in until her account's default skin is confirmed
+  model: wide
+  vanish_distance: 20     # vanishes when a player comes this close
+  min_spawn_distance: 30  # never appears closer than this
+  lifetime_seconds: 60    # vanishes on its own after this long
+  # Named appearance spots, each becomes function hewatches:mimic/at/<id>.
+  # Added with each location's build (the ridge, the hallway, the window...).
+  points: []
+
 # Every built location. `origin` is the anchor the build script works from.
 # `bounds` is the region the build script clears before building (idempotency).
 # `rng_seed` makes decay and clutter identical on every rerun.

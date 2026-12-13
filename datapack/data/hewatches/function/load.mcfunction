@@ -7,6 +7,8 @@ scoreboard objectives add story dummy
 scoreboard objectives add hw_flag dummy
 # Debug toggles, e.g. #zones (1 = show zone names and corners).
 scoreboard objectives add hw_debug dummy
+# Mimic lifetime in ticks, counts down to 0 (then it vanishes).
+scoreboard objectives add hw_life dummy
 # Debug coordinate readout (debug/coords_on).
 scoreboard objectives add hw_x dummy
 scoreboard objectives add hw_y dummy

@@ -11,3 +11,9 @@ trigger_zones:
     fires: [T-02]
     min_act: 2
     box: { min: [-9, -60, -2], max: [-5, -57, 2] }
+
+# Mimic points for hwtest. Only included with: python build/gen_mimic.py --test
+mimic_points:
+  - id: test_far           # 40 blocks east of spawn; walk east toward it
+    pos: [40, -60, 0]
+    note: test point

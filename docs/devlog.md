@@ -52,8 +52,11 @@ Newest entry first. Each entry records where things stand and what to do next, s
   - `build/commune_blockout.py` places colored outlines and labelled posts from config and snapshots every replaced block to `build/.snapshots/` (gitignored); `--undo` restores them. **The blockout is still in hwseed**: undo it before the real build places anything in the same spots.
   - World backup: `saves\hwseed_backup_dec13` (copied while the game was open; singleplayer has no save-all, the game saves when paused).
 
+- **Commune style decided: a mix.** Stone for the Elders' buildings (chapel, elders' hall), wood for homes, school and wall.
+- **Commune ground prep done in hwseed** (`python build/commune.py ground`): blockout removed, 553 tree blocks cleared (68 trunks) in the wall area, wheat, graveyard and spawn ruin (whole trees only; overhanging branches from trees outside are kept), lava pool filled to ground level (y 92), 67 spruce fence posts on the pit rim. Shared GDMC helpers now in `build/hwgdmc.py`.
+
 ### Next session
-1. **Commune build script, one building at a time** (target Dec 26): ground prep (clear trees in bounds, fill the lava pool, fence the pit), the wall and gates, then chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
+1. **Commune build script, one building at a time** (target Dec 26): the wall and gates, then chapel, elders' hall, schoolhouse, Wren's house, burned houses, empty houses, graveyard, wheat, spawn ruin, then the decay pass and lore placement.
 2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
 3. Before packaging: regenerate zones and Mimic points without `--test`.
 

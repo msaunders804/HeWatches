@@ -41,7 +41,8 @@ mimic:
 # Every built location. `origin` is the anchor the build script works from.
 # `bounds` is the region the build script clears before building (idempotency).
 # `rng_seed` makes decay and clutter identical on every rerun.
-# `lore_coords` (optional) is the point quoted in a book as [X] [Y] [Z].
+# `lore_coords` (optional) is the point quoted as [X] [Y] [Z] in the books
+# listed in `lore_coords_in`.
 locations:
   commune:                # Act 1, Harrow's Rest
     # Chosen Dec 13, surveyed via GDMC-HTTP. Plains: a broad, nearly flat
@@ -70,7 +71,8 @@ locations:
     origin: [-3328, 108, -25]
     bounds: { min: [-3368, 80, -75], max: [-3288, 140, 5] }
     rng_seed: 2001
-    lore_coords: [-3328, 108, -25]  # quoted in W-05
+    lore_coords: [-3328, 108, -25]
+    lore_coords_in: [W-05]
 
   camp:                   # Act 3, Subject 12's camp
     # Chosen Dec 13, surveyed via GDMC-HTTP. A broad, nearly flat grass shelf
@@ -82,7 +84,8 @@ locations:
     origin: [-3466, 96, -255]
     bounds: { min: [-3484, 95, -265], max: [-3448, 125, -240] }
     rng_seed: 3001
-    lore_coords: [-3466, 96, -255] # quoted in X-04
+    lore_coords: [-3466, 96, -255]
+    lore_coords_in: [X-04]
 
   outpost:                # Act 4, M-06 Marrow's Confession
     # Chosen Dec 13 from a heightmap search: open meadow on a rise (y 119),

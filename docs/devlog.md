@@ -43,9 +43,12 @@ Newest entry first. Each entry records where things stand and what to do next, s
   - **Decided:** she may move or back away during the approach; only harming it fails. Story bible updated.
   - Not built yet (endings system): walking through the Threshold, the boss fight tuning, title cards, the Loop.
 - **All four Phase 1 core systems are done (Dec 13), a week ahead of the Dec 20 target.**
+- **Lore build step done.** `build/split_lore.py` splits docs/03 to 06 into `lore/` (24 books, 40 signs; generated, rerun after doc edits). `build/lore.py` builds book items / sign NBT, fills placeholders from config at build time (W-05 and X-04 coordinates via `lore_coords_in`), tags books with `custom_data {hw_lore:"<ID>"}` for pickup detection, and fit-checks titles (32 max), pages (14 lines) and sign lines (90 px). `build/give_lore.py` gives books (`--books`) or places all signs (`--signs`) for review. All 62 commands parse; 0 fit issues.
+  - **Decided:** M-02 title is now "Containment Procedures, R-1" (the old one was 35 characters). X-03 is a one-page book on a lectern, signed "Archive Terminal". Docs updated.
+  - Not yet: G-31 strikethrough on the sign; an in-game read-through of the books and signs (`give_lore.py --books`, `--signs` in hwtest).
 
 ### Next session
-1. Phase 2 starts early: **Act 1 commune**, end to end (target Dec 26). First: the lore build step (split `docs/03` into `lore/<ID>.txt`, convert to books and signs), then the commune build script.
+1. Phase 2 starts early: **Act 1 commune**, end to end (target Dec 26). Lore step is done; next is the commune build script, one building at a time.
 2. Confirm her default skin (F5) and set `mimic.skin` / `mimic.model`.
 3. Before packaging: regenerate zones and Mimic points without `--test`.
 

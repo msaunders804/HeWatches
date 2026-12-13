@@ -44,7 +44,7 @@ Act 2 flips the story. Humanity made R-1 to heal the world. The cipher opens the
 | --- | --- | --- | --- | --- |
 | X-01 | Lockdown Order | Guardhouse, on a body with the keycard | **Clue: lab entry** | Lockdown notice. "If you're reading this, my card still opens the archive." |
 | M-01 | Project R-1 Proposal | Reception archive | Reveals the purpose | A living organism engineered to break down contamination. Funding, timeline, optimism. Partly redacted. |
-| M-02 | Special Containment Procedures: R-1 | Containment wing | SCP-style dossier | Containment rules. Notes that R-1 "observes staff with apparent interest." Key lines redacted. |
+| M-02 | Containment Procedures, R-1 | Containment wing | SCP-style dossier | Containment rules. Notes that R-1 "observes staff with apparent interest." Key lines redacted. |
 | M-03 | Research Log, Weeks 1 to 30 | Lab bench | Shows R-1 learning | R-1 cleans a dead lake. Begins mimicking staff movements. "Today it said my name." |
 | M-04 | Incident Report R-1-07 | Archive, behind the keycard door | The contamination | R-1 absorbed a technician and gained his memories. The absorption is described clinically: painless, no body left, only sculk. The first signs of rage and fear. Heavily redacted. |
 | X-02 | Observation Addendum | Archive | **Twist hint** | "Reconstitution event observed." R-1 has produced a copy of an absorbed person. The rest is redacted. |

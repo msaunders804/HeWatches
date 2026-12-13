@@ -58,7 +58,7 @@ Approved. Funding released.
 
 God help us if we are wrong. God help everyone if we never try.
 
-## M-02: Special Containment Procedures, R-1
+## M-02: Containment Procedures, R-1
 
 *Containment wing. Signed: Meridian Institute. 3 pages.*
 
@@ -194,7 +194,7 @@ I used to think it was learning from us. Now I think it is judging us. I think i
 
 ## X-03: Terminal Lock
 
-*Archive terminal. A sign or a one-page book. Answer: STILLWATER.*
+*Archive terminal, a one-page book on a lectern. Signed: Archive Terminal. 1 page. Answer: STILLWATER.*
 
 **Page 1**
 

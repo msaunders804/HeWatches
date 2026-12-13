@@ -57,6 +57,9 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 - **Coordinates come only from `config/`.** Never hardcode a coordinate in a build script or datapack function.
 - **Build scripts are idempotent.** Clear the region before building. Seed the random generator per location so decay and clutter come out the same on every run.
 - **Lore lives in `lore/` as plain text,** converted to books and signs by a build step. Text must match `docs/` exactly.
+  `lore/` is generated: `python build/split_lore.py` splits `docs/03` to `docs/06` into `lore/<ID>.txt` (rerun after any doc edit).
+  `build/lore.py` turns a lore file into a book item or sign NBT, fills placeholders from config, and tags books with
+  `custom_data {hw_lore:"<ID>"}`; run it directly for a fit check. `build/give_lore.py` gives books / places signs in-game for review.
 - **Use the doc IDs everywhere:** books (W, M, X, S), signs (G), chat lines (C), memory bleed (B). Function and file names include the ID when one applies.
 - **Story state** is one scoreboard objective for act and beat. All other scoreboard objectives are prefixed `hw_`.
 - **Every fire-once trigger has a flag** so it never repeats.

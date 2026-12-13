@@ -60,6 +60,7 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 - **Use the doc IDs everywhere:** books (W, M, X, S), signs (G), chat lines (C), memory bleed (B). Function and file names include the ID when one applies.
 - **Story state** is one scoreboard objective for act and beat. All other scoreboard objectives are prefixed `hw_`.
 - **Every fire-once trigger has a flag** so it never repeats.
+- **Area triggers are generated.** Edit `trigger_zones` in `config/world.yaml`, then run `python build/gen_zones.py` (add `--test` for the flat test world's zones) and `/reload`. Never edit `datapack/.../function/zone/` by hand; trigger content goes in `function/trigger/<id>.mcfunction`.
 - **Every system gets a debug function** to force or reset it (for example `hewatches:debug/mimic_spawn`).
 - **Two voices in chat, visually distinct:** Azrael (plain lowercase) and the player's intrusive thoughts (gray italic, no name).
 - **Never use em dashes in player-facing text.**

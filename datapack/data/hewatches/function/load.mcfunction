@@ -1,3 +1,19 @@
 # Runs on world load and on every /reload (via #minecraft:load).
 # On world load no player is online yet, so this message only shows after /reload.
+
+# Story state: one objective. Fake players #act and #beat hold the current act and beat.
+scoreboard objectives add story dummy
+# Fire-once flags (1 = already fired). Holders are named like #zone.<id>.
+scoreboard objectives add hw_flag dummy
+# Debug toggles, e.g. #zones (1 = show zone names and corners).
+scoreboard objectives add hw_debug dummy
+# Debug coordinate readout (debug/coords_on).
+scoreboard objectives add hw_x dummy
+scoreboard objectives add hw_y dummy
+scoreboard objectives add hw_z dummy
+scoreboard objectives add hw_yaw dummy
+
+# A brand-new world starts at act 1, beat 0. Existing progress is kept on /reload.
+execute unless score #act story matches 1.. run function hewatches:story/set {act:1,beat:0}
+
 tellraw @a [{text:"[hewatches] ",color:"dark_aqua"},{text:"datapack loaded",color:"gray"}]

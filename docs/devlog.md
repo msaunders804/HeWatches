@@ -2,6 +2,39 @@
 
 Newest entry first. Each entry records where things stand and what to do next, so a new session can pick up without rereading the chat.
 
+## Dec 13 (dev machine)
+
+### Done
+- **Phase 1 steps 1 and 2 confirmed.** Junctions exist for `hwseed`, `hwtest` and the resource pack; `/reload` prints `[hewatches] datapack loaded`; the smoke test places its gold block.
+- **Phase 1 step 3 done: the whole route is chosen and recorded** in `config/world.yaml`, each site surveyed through GDMC-HTTP:
+
+  | Site | Coordinates | Notes |
+  | --- | --- | --- |
+  | Commune (start, spawn) | -3439 97 293 | Plains plateau. A deep pit to the NW and a surface lava pool to the S to handle in the build |
+  | Ruined portal 1 | -3417 123 121 | Built from scratch on a hilltop beside the commune-to-lab path |
+  | Lab | -3328 108 -25 | Built into the mountain: surface buildings on the slope, archive and Containment B carved in to the north |
+  | Camp | -3466 96 -255 | Flat shelf in old-growth birch forest below the ridge with the cave entrance |
+  | Cave entrance | -3469 116 -292 | Leads 151 blocks down to the city: the descent must be made walkable |
+  | Ancient City heart | -3446 -35 -320 | A second, closer city. Frame faces south. Proposed deck and Threshold at -3440 -35 -309 |
+  | Ruined portal 2 | -3491 97 -603 | Natural surface portal, about 350 north of the camp; restock with crying obsidian |
+  | Outpost (M-06) | -3686 119 -187 | Meadow about 230 west of the camp |
+  | Ruined portal 3 | -3659 126 -142 | Built from scratch in the meadow near the outpost |
+
+  Act 4 runs out from the camp in three directions: north (portal 2), west (outpost and portal 3), south-east (lab copper), then down the cave to the finale. Distances: commune to lab about 340, lab to camp about 270.
+  The first Ancient City (-3344 -528) and a buried ruined portal (-3049 -12 -537) were rejected. The camp is in birch forest on a hillside rather than on a mountain, a small change from the story bible.
+- **Core system 1 built and tested in `hwtest`: story flag and area triggers.**
+  - Story state: objective `story`, fake players `#act` and `#beat`; set with `function hewatches:story/set {act:N,beat:N}`.
+  - `build/gen_zones.py` turns `trigger_zones` in config into `datapack/.../function/zone/` (generated, do not edit). Zones fire once (flags in `hw_flag`), can require `min_act`, and ignore spectators. Each doc ID a zone fires gets a hand-written `trigger/<id>.mcfunction`; missing ones get a stub that prints "<ID> fired (stub)".
+  - `--test` adds the zones in `config/test.yaml` (near `hwtest` spawn). **Run without `--test` before packaging.**
+  - Debug: `debug/story_show`, `debug/story_set {act:N,beat:N}`, `debug/story_reset`, `debug/zones_on|off|reset`, `debug/coords_on|off` (coordinates and yaw above the hotbar).
+- GDMC-HTTP notes: `/heightmap?type=...&x=&z=&dx=&dz=` works and is fast for site searches. Its `/commands` endpoint cannot run `function` (throws "This function should not run"): test functions by typing in chat.
+
+### Next session
+1. **Core system 2: chat lines and intrusive thoughts.** Azrael in plain lowercase, her thoughts in gray italic with no name. Replace the C and B trigger stubs.
+2. Core system 3: the Mimic (mannequin with her skin from the resource pack). Prove the skin works offline early.
+3. Core system 4: mercy detection. Aim to reach the Mimic and mercy by Dec 16 to 17; Phase 1 ends Dec 20.
+4. Open: should Azrael step out of the ancient frame in the finale? Physical gift dossier still open.
+
 ## Dec 12 (session 2, dev machine)
 
 ### Done

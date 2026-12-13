@@ -6,7 +6,8 @@
 #   - Coordinates are block coordinates [x, y, z], integers.
 #   - Boxes are inclusive: min and max are both inside the box.
 #   - dimension defaults to minecraft:overworld when omitted.
-#   - ALL VALUES BELOW ARE PLACEHOLDERS until the seed is chosen (Phase 1, step 3).
+#   - Locations were chosen on Dec 13 for this seed. Only nether_note is still a
+#     placeholder; trigger zones marked provisional move when buildings are designed.
 
 minecraft_version: "1.21.11"
 
@@ -15,7 +16,7 @@ gdmc:
 
 world:
   seed: -237052265226582530   # chosen on Chunkbase (Java 1.21.11), Dec 12
-  spawn: [0, 64, 0]
+  spawn: [-3439, 97, 293]   # provisional: near the commune; set when Act 1 is built
 
 # Values injected into lore at build time. Keep the real ones out of git:
 # put them in config/world.local.yaml (gitignored), which overrides this block.
@@ -29,63 +30,107 @@ placeholders:
 # `lore_coords` (optional) is the point quoted in a book as [X] [Y] [Z].
 locations:
   commune:                # Act 1, Harrow's Rest
-    origin: [100, 64, 100]
-    bounds: { min: [60, 50, 60], max: [140, 90, 140] }
+    # Chosen Dec 13, surveyed via GDMC-HTTP. Plains: a broad, nearly flat
+    # plateau (top block y 94 to 95) roughly x -3470..-3410, z 245..305, with a
+    # low mound (y 96 to 98) at the origin. Ground falls to the south-west
+    # (y 88 to 91). About 340 blocks south of the lab.
+    # Features to handle in the build:
+    #   - a deep pit or ravine opening about x -3469..-3453, z 243..269
+    #     (drops to y 69): fence it, or use it (a burn pit?)
+    #   - a surface lava pool at x -3455..-3443, z 323..331, y 88 to 90
+    origin: [-3439, 97, 293]
+    bounds: { min: [-3479, 85, 253], max: [-3399, 125, 333] }
     rng_seed: 1001
 
   lab:                    # Act 2, Meridian Institute ("the Gray Place")
-    origin: [800, 64, 200]
-    bounds: { min: [760, 30, 160], max: [840, 90, 240] }
+    # Chosen Dec 13, surveyed via GDMC-HTTP. Built INTO the mountain:
+    # surface buildings (gate, guardhouse, reception) on the slope, archive,
+    # Containment B and Marrow's office carved into the mountain to the north.
+    # Site: birch forest on a slope rising north (ground y 100 at z=0, 107 at
+    # z=-25). The mountain face starts about z=-40 and climbs to y 134 by
+    # z=-55, with snow on top. Valley floor to the south at about y 95 to 100.
+    # About 270 blocks south of the camp, with that ridge between them.
+    # The approach is from the south (valley) toward the mountain.
+    # The lab build carves what it builds and clears trees in bounds; it never
+    # flattens the whole box.
+    origin: [-3328, 108, -25]
+    bounds: { min: [-3368, 80, -75], max: [-3288, 140, 5] }
     rng_seed: 2001
-    lore_coords: [800, 64, 200]    # quoted in W-05
+    lore_coords: [-3328, 108, -25]  # quoted in W-05
 
   camp:                   # Act 3, Subject 12's camp
-    origin: [1500, 110, -400]
-    bounds: { min: [1480, 100, -420], max: [1520, 130, -380] }
+    # Chosen Dec 13, surveyed via GDMC-HTTP. A broad, nearly flat grass shelf
+    # (top block y=95, feet Y 96) in old-growth birch forest. North of it the
+    # ground climbs about 20 blocks to the ridge with the cave entrance to the
+    # Ancient City (see ancient_city.entrance, about 37 blocks north). The shelf
+    # falls away gently to the south-east (y 91 to 93). No water nearby.
+    # The camp build clears trees and plants in bounds but keeps the terrain.
+    origin: [-3466, 96, -255]
+    bounds: { min: [-3484, 95, -265], max: [-3448, 125, -240] }
     rng_seed: 3001
-    lore_coords: [1500, 110, -400] # quoted in X-04
+    lore_coords: [-3466, 96, -255] # quoted in X-04
 
   outpost:                # Act 4, M-06 Marrow's Confession
-    origin: [1800, 70, -900]
-    bounds: { min: [1790, 60, -910], max: [1810, 80, -890] }
+    # Chosen Dec 13 from a heightmap search: open meadow on a rise (y 119),
+    # about 230 blocks west of the camp, up a gradual climb. The Act 4 west
+    # detour: outpost and ruined_portal_3 are about 50 blocks apart.
+    origin: [-3686, 119, -187]
+    bounds: { min: [-3696, 114, -197], max: [-3676, 134, -177] }
     rng_seed: 4001
 
   ancient_city:           # Finale. origin = the heart, where G-36 and the Threshold go
-    # Confirmed in-game Dec 12: /locate gives -3344 ~ -528 (Chunkbase said -3336, -520).
-    # Origin = the heart: standing spot (feet) on the frame's raised base, just east
-    # of the big deepslate frame. The frame faces east (+X).
-    # Surveyed via GDMC-HTTP Dec 12:
-    #   - reinforced deepslate frame: plane x=-3344, z -539..-518, y -35..-28
-    #   - frame base (walkable, top block y=-36): x -3346..-3342, z -544..-514
-    #   - east of it the heart steps down in terraces (y -44 to -47) to the
-    #     city floor (top block about y -51). Clear headroom of 15+ above y=-36
-    #     runs east to about x=-3325; the cave roof drops past x=-3312.
-    # PROPOSED (not built): a new deck at the frame-base level, extending east,
+    # Dec 13: moved to this heart, much closer to the cave entrance (below).
+    # (Dec 12's first choice, /locate -3344 ~ -528, frame at x=-3344 facing east,
+    # is about 230 blocks south-east. Not used.)
+    # Origin = the heart: standing spot (feet) on the frame's raised base.
+    # The frame faces south (+Z): the approach is from the south.
+    # Surveyed via GDMC-HTTP Dec 13:
+    #   - reinforced deepslate frame: plane z=-320, x -3450..-3429, y -35..-28
+    #   - frame base ledge (walkable, top block y=-36): z -322..-318, about x -3455..-3424
+    #   - south of it the heart steps down in terraces (y -42 to -47) to the
+    #     city floor (top block about y -51). Headroom of 15+ above y=-36 runs
+    #     south to about z=-301; 10 to 14 from there to about z=-287.
+    # PROPOSED (not built): a new deck at the frame-base level, extending south,
     # with the Threshold standing on it. Built by the arena script in Phase 2.
-    origin: [-3342, -35, -529]
-    facing: east
+    origin: [-3446, -35, -320]
+    facing: south
     floor_y: -50          # feet Y on the main city floor
+    entrance: [-3469, 116, -292]   # surface cave entrance that leads down to the city
     platform:             # proposed deck; top surface y=-36, same as the frame base
-      box: { min: [-3341, -36, -540], max: [-3320, -36, -517] }
+      box: { min: [-3451, -36, -317], max: [-3428, -36, -298] }
     threshold:            # proposed: bottom-centre block of the Ribcage (copper row)
-      base_center: [-3332, -35, -529]   # spans z -532..-526, top row at y -23
-      plane: x            # stands in the plane x=-3332, faces east and west
+      base_center: [-3440, -35, -309]   # spans x -3443..-3437, top row at y -23
+      plane: z            # stands in the plane z=-309, faces north and south
     # Bounds = the deck and the air above it only, so a clearing build cannot
     # touch the rest of the city. Supports and stairs below are added, never cleared.
-    bounds: { min: [-3341, -36, -540], max: [-3320, -21, -517] }
+    bounds: { min: [-3451, -36, -317], max: [-3428, -21, -298] }
     rng_seed: 5001
 
-  ruined_portal_1:        # near the road to the lab
-    origin: [500, 64, 150]
-    bounds: { min: [490, 60, 140], max: [510, 80, 160] }
+  # Ruined portals (Dec 13). Chunkbase shows only two near the route:
+  #   - a surface portal north of the camp: used as ruined_portal_2
+  #   - a BURIED portal at about -3049 -12 -537 (about 30 blocks of rock
+  #     above it): not used
+  # Portals 1 and 3 are built from scratch by the portal script (a ruined
+  # portal is only obsidian, crying obsidian, netherrack, magma and gold).
+  ruined_portal_1:        # between the commune and the lab. BUILT FROM SCRATCH
+    # Chosen Dec 13 from a heightmap search: flat top of a forested hill (y 123),
+    # about 35 blocks west of the commune-to-lab line. The path crests the same
+    # hill at about y 117 near z 134, so the portal shows up on the skyline.
+    origin: [-3417, 123, 121]
+    bounds: { min: [-3432, 118, 106], max: [-3402, 138, 136] }
     rng_seed: 4101
-  ruined_portal_2:        # near the camp
-    origin: [1400, 90, -350]
-    bounds: { min: [1390, 85, -360], max: [1410, 105, -340] }
+  ruined_portal_2:        # Act 4, natural surface portal in forest, about 350 blocks north of the camp
+    # Surveyed via GDMC-HTTP: obsidian frame x -3492..-3490, y 97..101,
+    # z -605..-602; open sky above; has its loot chest. Currently 9 obsidian
+    # and 1 crying obsidian: the script restocks it to about 7 crying obsidian.
+    origin: [-3491, 97, -603]
+    bounds: { min: [-3506, 92, -618], max: [-3476, 112, -588] }
     rng_seed: 4102
-  ruined_portal_3:        # on the way to the Ancient City
-    origin: [1900, 70, -1000]
-    bounds: { min: [1890, 65, -1010], max: [1910, 85, -990] }
+  ruined_portal_3:        # Act 4 west detour, near the outpost. BUILT FROM SCRATCH
+    # Chosen Dec 13 from a heightmap search: open meadow (no trees), y 126,
+    # about 50 blocks north-east of the outpost and visible from it.
+    origin: [-3659, 126, -142]
+    bounds: { min: [-3674, 121, -157], max: [-3644, 141, -127] }
     rng_seed: 4103
 
   nether_note:            # X-05, near a ruined portal in the Nether
@@ -101,39 +146,39 @@ trigger_zones:
   - id: commune_enter
     location: commune
     fires: [B-06]
-    box: { min: [80, 60, 80], max: [120, 80, 120] }
+    box: { min: [-3459, 93, 273], max: [-3419, 113, 313] }   # provisional
 
   - id: wren_house
     location: commune
     fires: [B-04]
-    box: { min: [104, 64, 96], max: [110, 72, 102] }
+    box: { min: [-3435, 97, 289], max: [-3429, 105, 295] }   # provisional: moves with the house
 
   - id: graveyard
     location: commune
     fires: [B-05]
-    box: { min: [124, 63, 110], max: [134, 70, 122] }
+    box: { min: [-3415, 94, 303], max: [-3405, 101, 315] }   # provisional: moves with the graveyard
 
   - id: lab_gate
     location: lab
     fires: [B-08]
-    box: { min: [795, 63, 238], max: [805, 70, 242] }
+    box: { min: [-3333, 99, -4], max: [-3323, 108, 0] }      # provisional: south approach
 
   - id: lab_enter
     location: lab
     fires: [C-01]
-    box: { min: [790, 55, 220], max: [810, 70, 235] }
+    box: { min: [-3338, 104, -38], max: [-3318, 116, -28] }  # provisional: at the mountain face
 
   - id: containment_b
     location: lab
     fires: [B-09]
-    box: { min: [770, 40, 170], max: [780, 48, 180] }
+    box: { min: [-3333, 98, -60], max: [-3323, 106, -50] }   # provisional: inside the mountain
 
   - id: camp_arrive
     location: camp
     fires: [C-05]
-    box: { min: [1485, 105, -415], max: [1515, 125, -385] }
+    box: { min: [-3484, 93, -268], max: [-3448, 120, -238] }
 
   - id: s12_tent
     location: camp
     fires: [B-12]
-    box: { min: [1498, 110, -402], max: [1503, 114, -397] }
+    box: { min: [-3468, 96, -257], max: [-3464, 99, -253] }   # provisional: moves with the tent

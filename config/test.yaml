@@ -1,0 +1,13 @@
+# Test zones for the flat test world (saves\hwtest, spawn 0 -60 0, feet Y -60).
+# Only included with: python build/gen_zones.py --test
+# Same schema as trigger_zones in world.yaml. T-xx IDs are test-only triggers.
+
+trigger_zones:
+  - id: test_east           # 5 blocks east of spawn, fires in any act
+    fires: [T-01]
+    box: { min: [5, -60, -2], max: [9, -57, 2] }
+
+  - id: test_west           # 5 blocks west of spawn, only from act 2 on
+    fires: [T-02]
+    min_act: 2
+    box: { min: [-9, -60, -2], max: [-5, -57, 2] }

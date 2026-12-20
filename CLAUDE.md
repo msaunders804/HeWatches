@@ -67,6 +67,9 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 - **Chat lines, thoughts and dreams are generated from the docs.** `python build/gen_lines.py` reads the C and B tables in `docs/02-lore-plan.md` and writes `function/line/<id>.mcfunction` (never edit by hand). Triggers decide when a line plays and call `function hewatches:line/<id>`.
 - **The Mimic's settings and appearance points live in config** (`mimic` in `config/world.yaml`). `python build/gen_mimic.py` (add `--test` for hwtest points) writes `function/mimic/gen/` and `function/mimic/at/<point>`; triggers call `function hewatches:mimic/at/<point>`. It uses a built-in default skin because she plays with one: set `mimic.skin` and `mimic.model` to match hers.
 - **The commune is built by `python build/commune.py all`** (steps listed in its docstring). It builds on the ground saved in `build/data/commune_ground.json`; delete that file only to re-read a fresh world.
+- **The other locations are built the same way:** `build/lab.py all`, `build/camp.py all`, `build/act4.py all`, `build/arena.py all` (steps in each docstring). Each reads its ground once into `build/data/<site>_ground.json` (committed). Shared helpers are in `build/hwbuild.py`. Scripts that know coordinates also write the datapack functions that need them (`function/<area>/gen/`, never edit by hand); `build/gen_story.py` writes the rest (`story/gen/`, `debug/gen/`, the Loop signs).
+- **`python build/build_all.py`** regenerates everything and rebuilds every location in order: use it to reset hwseed for a fresh playthrough (`--gen` runs only the generators).
+- **The website is generated:** `python build/gen_site.py` writes static files to `site/` from docs/04 and docs/01 (the Ribcage). The hint guide is `docs/07-hint-guide.md`, also rendered to `site/hints.html`.
 - **Every system gets a debug function** to force or reset it (for example `hewatches:debug/mimic_spawn`).
 - **Two voices in chat, visually distinct:** Azrael (plain lowercase) and the player's intrusive thoughts (gray italic, no name).
 - **Never use em dashes in player-facing text.**
@@ -92,7 +95,7 @@ Gitignore: `.venv/`, `__pycache__/`, world folders, `*.zip` exports.
 7. Act 4: three staged ruined portals (about 7 crying obsidian each), Ancient City arena, Threshold block check, Azrael's approach, mercy timer, all endings. Azrael is a retextured Warden.
 
 **Phase 3: Finish and hand off (Jan 6 to 12)**
-8. Website (separate from this repo unless decided otherwise).
+8. Website: static files generated into `site/` by `build/gen_site.py` (decided Dec 19); hosting is separate.
 9. Polish: sounds including Okafor's hummed song, title cards, the player's skin baked into the resource pack. Full playtest on a fresh copy.
 10. Package: world with embedded packs, tested in a vanilla 1.21.11 installation. Then clean up the dev machine.
 

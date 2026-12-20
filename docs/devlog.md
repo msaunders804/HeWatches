@@ -2,6 +2,67 @@
 
 Newest entry first. Each entry records where things stand and what to do next, so a new session can pick up without rereading the chat.
 
+## Dec 19 to 20 (dev machine): the whole game, top to bottom
+
+Goal: everything needed for a full playthrough. All locations are built in hwseed through GDMC-HTTP (0 placement errors), and every datapack function loads without errors. **Nothing at runtime has been tested yet**: the game sat on its pause menu the whole session (game time frozen), so functions never ticked. Parse-checked only. Tomorrow's playthrough is the first real test.
+
+### Found and fixed
+- **hwseed had lost the commune's buildings** (wall only, no lecterns or signs): it had been rolled back to the pre-build backup. Rebuilt with `python build/commune.py all` from the committed ground cache.
+- **1.21.11 renamed gamerules to snake_case** (`keep_inventory`, `spawn_phantoms`...). keepInventory was OFF in hwseed; `story/setup_world` now sets it.
+- **`setworldspawn` and `spawnpoint` take two rotation numbers** in 1.21.11 (`x y z yaw pitch`).
+- **The cave entrance does not reach the city**: solid rock from y 114 to -12. Built a survey shaft instead (below). It stands at the foot of a hill, so its door is on the south side at trail level (y 115), not at the top (y 130).
+
+### Built (new scripts, all rerun-safe, ground cached in build/data/*_ground.json)
+- `build/hwbuild.py`: shared helpers (cached ground, lecterns, chests, items, generated functions).
+- `build/lab.py` (Act 2): worn trail from the commune's north gate to the lab with G-20; fence and gate (G-21); guardhouse with Reyes' remains and chest (X-01, Security Keycard); one-floor facility, half in the mountain: lobby (M-01, G-22), corridor (G-23, sculk thickening north), security (X-04, G-27), Marrow's office (M-05, G-26), keycard archive (M-04, X-02, X-03 terminal, G-25), lab bench (M-03, 21 waxed copper blocks to mine), containment wing (M-02, G-24), Containment B (G-28), the collapsed corner (W-07, Wren's pack, the gray where she sat). Layout in `locations.lab.layout`.
+- `build/camp.py` (Act 3): tent (S-02, S-03, G-31 struck through), S-01 and G-29 at the entrance, G-30, Subject 12's broken guess at the frame (S-04, S-05), fallback chest (S-06, Silk Touch netherite pickaxe, 5 catalysts, 4 echo shards, 4 item frames, Subject 12's Map, Subject 12's Compass) with G-32, a trail up to the shaft. Chest contents in `camp.fallback`.
+  - **Subject 12's Map** is a real map file written into the save (`camp.py map` writes `saves/hwseed/data/map_1313.dat`): blank, fills in as she explores, 7 marks (3 portals, outpost, lab copper, the way down, camp) with a legend in its tooltip. The game accepted it (no errors when given), but nobody has looked at it yet.
+- `build/act4.py`: portals 1 and 3 built from scratch, portal 2 restocked: exactly 7 crying obsidian each (verified). Marrow's burned outpost (M-06).
+- `build/arena.py` (finale): the shaft (166 steps, 7 x 7, a 3 x 3 core with froglights every 12 steps, copper headframe), a bridge to the deck, the deck with a strip of chiseled copper marking the Ribcage's bottom row, signs G-33 to G-36, a chest of echo shards on the frame ledge, the 4 shriekers within 34 blocks turned to sculk. Generates the Threshold check **from the Ribcage in the story bible** (73 cells, 4 echo frames).
+- `build/gen_story.py`: spawn, per-act respawns, distance checks, the Loop signs, `debug/gen/goto_*`.
+- `build/gen_site.py`: the website as static files in `site/` (see below).
+- `build/build_all.py`: every generator, then every location, in order. `--gen` for generators only.
+- `gen_zones.py` now also accepts story trigger names (`act2_start`, `mimic_ridge`...) besides doc IDs. Zones added: spawn_leave, wheat, lab_hall, portal_1/2/3 (Act 4), outpost, city_deck; lab zones moved to the real rooms.
+
+### Story flow (datapack)
+- **New game:** any player without the `hw_joined` tag: gamerules, world spawn, wake at the spawn ruin facing south (skipped in creative), The Good Knife (B-02), "ACT I / Waking".
+- **Act 1:** Mimic behind her as she leaves the spawn ruin; on the ridge when she reaches the wheat or the graveyard, then G-13 and G-15 appear 10 s later; B-04, B-05, B-06 toast.
+- **Act 2** (lab gate): title, respawn at the lab, rain. B-08, C-01, the Mimic at the end of the corridor, B-09. Keycard: stand at the archive door carrying it and it opens (plus 2 zombies and a skeleton in the stacks). C-02 60 s after taking M-02, C-03 on W-07, B-10 toast on M-04, C-04 when 70+ blocks from the lab with X-04.
+- **Act 3** (camp): title, respawn, fake "Subject_12 joined the game", C-05. C-06 60 s after S-01 (thunder). The jump scare 30 s after S-02 (the Mimic right behind her, gone with a shriek when she turns). Taking S-04 or S-05 brings the first true-form encounter 10 s later: an invulnerable Warden that hunts her (C-07, darkness) for 30 s or until she is 48 blocks away. Then Act 4. Safety net: Act 4 also starts if she goes 150+ blocks from the camp in Act 3.
+- **Act 4:** title, C-08 on the first component, corrupted mobs at each portal and the outpost, respawn on the deck once she reaches it.
+- **Finale:** the frame is checked once a second when she is within 40 blocks. Complete: C-09, portal particles. Subject 12's Compass held within 5 blocks (or set in a frame / dropped there while she is within 12): C-13, then C-10 and Azrael steps out of the ancient frame, walks through the Threshold's opening, then toward her (so it never clips into the frame). 9 s without harm: it walks back through the door and is gone, C-11, RELEASED, the sculk recedes in rings, day. Any harm: the boss fight (200 health, 15 damage, boss bar); win: C-12a, CLEANSED, endless night. Death in the finale: C-12b, the Loop signs G-37 to G-40, she wakes at the spawn ruin with SUBJECT 14 / Again; the frame stays built and she can try again.
+- **Memory bleed:** a dream each time she gets into bed (B-03, B-07, B-11, B-13, B-14), Okafor's song on sleep and after 30 s standing still (once per act, acts 1 to 3).
+- **Debug:** `/function hewatches:debug/help` lists everything: `new_game`, `kit`, `gen/goto_<site>`, `threshold_build/clear/explain`, `finale_ready`, `encounter`, `scare`, `dream`, `song`, `loop_signs`.
+
+### Resource pack
+Default music off (every music event replaced with nothing), title splashes from the docs, sound event `hewatches:okafor_song` (**a placeholder vanilla cave sound** until the hum is recorded: put `okafor_song.ogg` in `assets/hewatches/sounds/` and point `sounds.json` at `hewatches:okafor_song`).
+
+### Website (`site/`, static, no server code)
+`python build/gen_site.py` writes it from docs/04 (text exactly as written) and docs/01 (the Ribcage, drawn block by block with a legend, plus a text copy for print). `index.html` is the Meridian records terminal; the password STILLWATER (any case, spaces ignored) leads to `r/<sha256>.html`, so the password is not in the page source. The SHA-256 is plain JavaScript (checked against Python), so it works over HTTP too. A PRINT button and print styles give the paper backup. `hints.html` is the hint guide (unlinked). Host the folder as is, **with directory listing off**.
+
+### Hint guide
+`docs/07-hint-guide.md`: 21 stuck points, each with nudge / hint / answer, plus host rescue commands. `site/hints.html` is the same, tap to reveal.
+
+### Decisions made this session (change freely)
+- Act title cards use the act names from the bible's structure table ("ACT II / The Lab").
+- Activation: holding Subject 12's Compass at the door (S-04: "Bring it to the door"), or framing/dropping it there.
+- The fallback chest holds the full count of catalysts and echo shards (the bible: "holds the hardest ones").
+- The camp's encounter Warden is invulnerable: Act 3 is "escape, not fight".
+- Any copper block counts for the Ribcage, waxed or not.
+- X-05 (Nether note) is not placed: cut for now.
+
+### Before the playthrough (tomorrow)
+1. In-game, close the pause menu (the game must be running for anything to happen), then `/reload`.
+2. Put the real website address in `config/world.local.yaml` (`placeholders: {DOMAIN: "..."}`), then `python build/lab.py facility` (rewrites X-03) and `python build/gen_site.py`. Upload `site/`.
+3. For a clean run: `python build/build_all.py` (puts every book and chest back), `/reload`, `/function hewatches:debug/new_game`, `/gamemode survival`. Copy the world first if you want to keep this state (`saves\hwseed_backup_dec19` is from the start of this session, before the lab).
+4. Quick smoke tests in creative before playing: `/function hewatches:debug/finale_ready` (walk to the door with the compass: the finale should start); `debug/threshold_explain` should print nothing with the test frame up; `debug/gen/goto_camp` then `debug/encounter`; `debug/scare` (turn around); give yourself the map with `/function hewatches:camp/gen/give_map` and look at it.
+
+### Known gaps
+- Untested at runtime (see top). Expect small fixes tomorrow.
+- No custom textures yet: Azrael is a plain Warden, the corrupted mobs plain zombies and skeletons. The hummed song is a placeholder.
+- Mimic skin is still Steve (`mimic.skin`). Her default skin still needs confirming.
+- Before packaging: `gen_zones.py` and `gen_mimic.py` are already run without `--test`.
+
 ## Dec 13 (dev machine)
 
 ### Done

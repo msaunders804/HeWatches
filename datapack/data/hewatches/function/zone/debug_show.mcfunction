@@ -28,33 +28,60 @@ execute in minecraft:overworld run particle minecraft:end_rod -3477 86 304 0 0 0
 execute in minecraft:overworld run particle minecraft:end_rod -3477 86 319 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3477 97 304 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3477 97 319 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=-3333,y=99,z=-4,dx=10,dy=9,dz=4] run title @s actionbar [{text:"zone: lab_gate",color:"aqua"}]
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3452,y=86,z=346,dx=16,dy=14,dz=8] run title @s actionbar [{text:"zone: spawn_leave",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3452 86 346 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3452 86 355 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3452 101 346 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3452 101 355 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3435 86 346 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3435 86 355 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3435 101 346 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3435 101 355 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3505,y=86,z=278,dx=27,dy=14,dz=22] run title @s actionbar [{text:"zone: wheat",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3505 86 278 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3505 86 301 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3505 101 278 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3505 101 301 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 86 278 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 86 301 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 101 278 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 101 301 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3333,y=99,z=-4,dx=10,dy=13,dz=4] run title @s actionbar [{text:"zone: lab_gate",color:"aqua"}]
 execute in minecraft:overworld run particle minecraft:end_rod -3333 99 -4 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3333 99 1 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3333 109 -4 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3333 109 1 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3333 113 -4 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3333 113 1 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3322 99 -4 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3322 99 1 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 109 -4 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 109 1 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=-3338,y=104,z=-38,dx=20,dy=12,dz=10] run title @s actionbar [{text:"zone: lab_enter",color:"aqua"}]
-execute in minecraft:overworld run particle minecraft:end_rod -3338 104 -38 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3338 104 -27 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3338 117 -38 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3338 117 -27 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3317 104 -38 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3317 104 -27 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3317 117 -38 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3317 117 -27 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=-3333,y=98,z=-60,dx=10,dy=8,dz=10] run title @s actionbar [{text:"zone: containment_b",color:"aqua"}]
-execute in minecraft:overworld run particle minecraft:end_rod -3333 98 -60 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3333 98 -49 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3333 107 -60 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3333 107 -49 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 98 -60 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 98 -49 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 107 -60 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3322 107 -49 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3322 113 -4 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3322 113 1 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3345,y=109,z=-26,dx=34,dy=3,dz=11] run title @s actionbar [{text:"zone: lab_enter",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3345 109 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3345 109 -14 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3345 113 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3345 113 -14 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 109 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 109 -14 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 113 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 113 -14 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3330,y=109,z=-31,dx=4,dy=3,dz=4] run title @s actionbar [{text:"zone: lab_hall",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3330 109 -31 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3330 109 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3330 113 -31 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3330 113 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3325 109 -31 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3325 109 -26 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3325 113 -31 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3325 113 -26 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3324,y=109,z=-69,dx=13,dy=3,dz=17] run title @s actionbar [{text:"zone: containment_b",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3324 109 -69 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3324 109 -51 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3324 113 -69 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3324 113 -51 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 109 -69 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 109 -51 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 113 -69 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3310 113 -51 0 0 0 0 1 force
 execute in minecraft:overworld as @a[gamemode=!spectator,x=-3484,y=93,z=-268,dx=36,dy=27,dz=30] run title @s actionbar [{text:"zone: camp_arrive",color:"aqua"}]
 execute in minecraft:overworld run particle minecraft:end_rod -3484 93 -268 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3484 93 -237 0 0 0 0 1 force
@@ -64,30 +91,57 @@ execute in minecraft:overworld run particle minecraft:end_rod -3447 93 -268 0 0 
 execute in minecraft:overworld run particle minecraft:end_rod -3447 93 -237 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3447 121 -268 0 0 0 0 1 force
 execute in minecraft:overworld run particle minecraft:end_rod -3447 121 -237 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=-3468,y=96,z=-257,dx=4,dy=3,dz=4] run title @s actionbar [{text:"zone: s12_tent",color:"aqua"}]
-execute in minecraft:overworld run particle minecraft:end_rod -3468 96 -257 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3468 96 -252 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3468 100 -257 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3468 100 -252 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3463 96 -257 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3463 96 -252 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3463 100 -257 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -3463 100 -252 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=5,y=-60,z=-2,dx=4,dy=3,dz=4] run title @s actionbar [{text:"zone: test_east",color:"aqua"}]
-execute in minecraft:overworld run particle minecraft:end_rod 5 -60 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 5 -60 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 5 -56 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 5 -56 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 10 -60 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 10 -60 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 10 -56 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod 10 -56 3 0 0 0 0 1 force
-execute in minecraft:overworld as @a[gamemode=!spectator,x=-9,y=-60,z=-2,dx=4,dy=3,dz=4] run title @s actionbar [{text:"zone: test_west",color:"aqua"}]
-execute in minecraft:overworld run particle minecraft:end_rod -9 -60 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -9 -60 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -9 -56 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -9 -56 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -4 -60 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -4 -60 3 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -4 -56 -2 0 0 0 0 1 force
-execute in minecraft:overworld run particle minecraft:end_rod -4 -56 3 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3477,y=96,z=-257,dx=4,dy=3,dz=4] run title @s actionbar [{text:"zone: s12_tent",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3477 96 -257 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 96 -252 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 100 -257 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3477 100 -252 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3472 96 -257 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3472 96 -252 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3472 100 -257 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3472 100 -252 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3429,y=110,z=109,dx=24,dy=30,dz=24] run title @s actionbar [{text:"zone: portal_1",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3429 110 109 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3429 110 134 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3429 141 109 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3429 141 134 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3404 110 109 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3404 110 134 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3404 141 109 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3404 141 134 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3503,y=88,z=-615,dx=24,dy=27,dz=24] run title @s actionbar [{text:"zone: portal_2",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3503 88 -615 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3503 88 -590 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3503 116 -615 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3503 116 -590 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3478 88 -615 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3478 88 -590 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3478 116 -615 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3478 116 -590 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3671,y=115,z=-154,dx=24,dy=25,dz=24] run title @s actionbar [{text:"zone: portal_3",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3671 115 -154 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3671 115 -129 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3671 141 -154 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3671 141 -129 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3646 115 -154 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3646 115 -129 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3646 141 -154 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3646 141 -129 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3698,y=110,z=-199,dx=24,dy=25,dz=24] run title @s actionbar [{text:"zone: outpost",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3698 110 -199 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3698 110 -174 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3698 136 -199 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3698 136 -174 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3673 110 -199 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3673 110 -174 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3673 136 -199 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3673 136 -174 0 0 0 0 1 force
+execute in minecraft:overworld as @a[gamemode=!spectator,x=-3451,y=-35,z=-317,dx=23,dy=7,dz=19] run title @s actionbar [{text:"zone: city_deck",color:"aqua"}]
+execute in minecraft:overworld run particle minecraft:end_rod -3451 -35 -317 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3451 -35 -297 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3451 -27 -317 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3451 -27 -297 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3427 -35 -317 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3427 -35 -297 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3427 -27 -317 0 0 0 0 1 force
+execute in minecraft:overworld run particle minecraft:end_rod -3427 -27 -297 0 0 0 0 1 force

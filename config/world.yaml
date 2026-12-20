@@ -43,6 +43,9 @@ mimic:
     - id: spawn_watch      # first sighting, behind her at spawn (G-03 faces away from it), ~45 blocks
       pos: [-3463, 114, 401]
       note: behind the spawn ruin
+    - id: lab_hall         # "at the end of a hallway": the lab corridor's far end, ~35 blocks from its south end
+      pos: [-3328, 109, -65]
+      note: the far end of the lab corridor
 
 # Every built location. `origin` is the anchor the build script works from.
 # `bounds` is the region the build script clears before building (idempotency).
@@ -114,6 +117,32 @@ locations:
     rng_seed: 2001
     lore_coords: [-3328, 108, -25]
     lore_coords_in: [W-05]
+    respawn: [-3328, 109, -20]        # set when she enters the lab gate (act 2)
+    # LAYOUT, Dec 19. One floor: floor blocks at floor_y, air above for 4 blocks,
+    # ceiling at floor_y + 5. Above ground at the south end, carved into the
+    # mountain to the north. Rooms are [x, z] interiors, inclusive.
+    layout:
+      floor_y: 108
+      facility:  { min: [-3346, -70], max: [-3310, -14] }   # outer walls
+      lobby:     { min: [-3345, -26], max: [-3311, -15] }   # M-01 (reception archive, west end), G-22
+      corridor:  { min: [-3330, -69], max: [-3326, -27] }   # G-23; the collapsed corner at its north end
+      security:  { min: [-3345, -38], max: [-3332, -28] }   # X-04, G-27
+      office:    { min: [-3345, -50], max: [-3332, -40] }   # M-05, G-26
+      archive:   { min: [-3345, -69], max: [-3332, -52] }   # keycard door; M-04, X-02, X-03, G-25
+      lab_bench: { min: [-3324, -38], max: [-3311, -28] }   # M-03, copper tanks
+      wing:      { min: [-3324, -50], max: [-3311, -40] }   # containment wing: M-02, G-24
+      containment_b: { min: [-3324, -69], max: [-3311, -52] }  # G-28, B-09
+      collapsed: { min: [-3330, -69], max: [-3326, -62] }   # W-07, Wren's pack and torch
+      archive_door: [-3331, -60]      # iron door in the corridor's west wall
+      gate:      { min: [-3330, -2], max: [-3326, -2] }     # opening in the perimeter fence; G-21
+      fence_z: -2
+      fence_x: [-3352, -3304]
+      guardhouse: { min: [-3343, -9], max: [-3337, -4] }    # X-01 and the keycard, on Reyes' remains
+      wren_sign: [-3346, 26]          # G-20 on the road, near the lab
+    # The road from the commune's north gate to the lab gate: a worn trail
+    # through these waypoints [x, z]. G-17 to G-19 stand on it already.
+    road: [[-3430, 262], [-3430, 250], [-3428, 215], [-3420, 175], [-3410, 134],
+           [-3380, 80], [-3350, 30], [-3328, 0]]
 
   camp:                   # Act 3, Subject 12's camp
     # Chosen Dec 13, surveyed via GDMC-HTTP. A broad, nearly flat grass shelf
@@ -127,6 +156,43 @@ locations:
     rng_seed: 3001
     lore_coords: [-3466, 96, -255]
     lore_coords_in: [X-04]
+    respawn: [-3466, 96, -247]        # set when she arrives (act 3)
+    # LAYOUT, Dec 19. [x, z]; the build reads ground height. She arrives from the
+    # south-east (the lab); the ridge and the way down to the city are north.
+    layout:
+      entrance: [-3466, -243]          # S-01 lectern, G-29 on a post beside it
+      tent: { min: [-3478, -258], max: [-3472, -252] }   # S-02, S-03, G-31; opening faces east
+      campfire: [-3468, -250]
+      chest: [-3470, -255]             # the fallback chest (S-06, pickaxe, map, compass); G-32 beside it
+      arrow: [-3462, -248]             # G-30, THRESHOLD ->, read facing north, points east
+      frame: { min: [-3456, -256], max: [-3452, -256] }  # Subject 12's broken guess at the Ribcage (5 wide)
+      workbench: [-3458, -253]         # S-04
+      last_entry: [-3450, -253]        # S-05, beside the broken frame
+      encounter: [-3466, -275]         # where Azrael first shows its true form (the treeline, north)
+      trail_to_city: [[-3466, -259], [-3466, -275], [-3468, -282], [-3468, -288]]
+    # The fallback chest. Subject 12 "gathered what I could": the hardest
+    # components, so she is never stuck. Tune freely; slots 0-26.
+    fallback:
+      - { id: netherite_pickaxe, count: 1, enchant: { silk_touch: 1, efficiency: 3 } }
+      - { id: sculk_catalyst, count: 5 }
+      - { id: echo_shard, count: 4 }
+      - { id: item_frame, count: 4 }
+      - { id: torch, count: 32 }
+      - { id: cooked_beef, count: 8 }
+    # Subject 12's map (S-04: "I marked every place I found on the map in the chest").
+    # A map file written into the world save; it fills in as she explores.
+    map:
+      id: 1313
+      scale: 3                         # 8 blocks a pixel, 1024 blocks across
+      center: [-3500, -240]
+      marks:                           # [x, z, decoration type, label]
+        - [-3417, 121, red_x, "weeping stone"]
+        - [-3491, -603, red_x, "weeping stone"]
+        - [-3659, -142, red_x, "weeping stone"]
+        - [-3686, -187, banner_white, "an old outpost"]
+        - [-3328, -25, banner_orange, "the lab: copper"]
+        - [-3469, -292, target_x, "the way down: the city"]
+        - [-3466, -255, banner_black, "camp"]
 
   outpost:                # Act 4, M-06 Marrow's Confession
     # Chosen Dec 13 from a heightmap search: open meadow on a rise (y 119),
@@ -163,6 +229,20 @@ locations:
     # touch the rest of the city. Supports and stairs below are added, never cleared.
     bounds: { min: [-3451, -36, -317], max: [-3428, -21, -298] }
     rng_seed: 5001
+    # Dec 19: the cave entrance does not reach the city (solid rock from y 114
+    # to -12). A Meridian survey shaft (spiral stair) is built from the surface
+    # straight down to deck level, then a bridge runs out to the deck.
+    shaft:
+      center: [-3469, -292]            # 7 x 7 outside, a 1-wide stair around a 3 x 3 core
+    respawn: [-3440, -35, -301]       # set when she first reaches the deck
+    azrael_start: [-3440, -35, -319]  # Azrael steps out of the ancient frame, walks south through the Threshold
+    shrieker_clear_radius: 34          # shriekers this close to the Threshold become plain sculk
+    recede_radius: 40                  # the Release: sculk this close to the Threshold recedes
+    signs:                             # [x, z] on the deck / bridge; y comes from the build
+      G-34: [-3458, -295]              # QUIET, on the bridge
+      G-35: [-3449, -316]              # IT LIVES HERE, by the ancient frame
+      G-36: [-3445, -308]              # I'M SORRY E.M., where the Threshold goes
+    echo_chest: [-3449, -35, -319]    # on the frame ledge: a few echo shards (Ancient City chests)
 
   # Ruined portals (Dec 13). Chunkbase shows only two near the route:
   #   - a surface portal north of the camp: used as ruined_portal_2
@@ -216,27 +296,71 @@ trigger_zones:
     fires: [B-05]
     box: { min: [-3496, 86, 304], max: [-3478, 96, 318] }    # layout.graveyard
 
+  - id: spawn_leave        # walking out of the spawn ruin, north: the first sighting, behind her
+    location: commune
+    fires: [mimic_spawn]
+    box: { min: [-3452, 86, 346], max: [-3436, 100, 354] }
+
+  - id: wheat              # the wheat field, toward the ridge (W-02: "on the ridge past the wheat")
+    location: commune
+    fires: [mimic_ridge]
+    box: { min: [-3505, 86, 278], max: [-3478, 100, 300] }
+
   - id: lab_gate
     location: lab
-    fires: [B-08]
-    box: { min: [-3333, 99, -4], max: [-3323, 108, 0] }      # provisional: south approach
+    fires: [act2_start, B-08]
+    box: { min: [-3333, 99, -4], max: [-3323, 112, 0] }      # the gate in the perimeter fence
 
   - id: lab_enter
     location: lab
     fires: [C-01]
-    box: { min: [-3338, 104, -38], max: [-3318, 116, -28] }  # provisional: at the mountain face
+    box: { min: [-3345, 109, -26], max: [-3311, 112, -15] }  # the lobby (layout.lobby)
+
+  - id: lab_hall
+    location: lab
+    fires: [mimic_lab_hall]
+    box: { min: [-3330, 109, -31], max: [-3326, 112, -27] }  # the corridor's south end
 
   - id: containment_b
     location: lab
     fires: [B-09]
-    box: { min: [-3333, 98, -60], max: [-3323, 106, -50] }   # provisional: inside the mountain
+    box: { min: [-3324, 109, -69], max: [-3311, 112, -52] }  # layout.containment_b
 
   - id: camp_arrive
     location: camp
-    fires: [C-05]
+    fires: [act3_start, C-05]
     box: { min: [-3484, 93, -268], max: [-3448, 120, -238] }
 
   - id: s12_tent
     location: camp
     fires: [B-12]
-    box: { min: [-3468, 96, -257], max: [-3464, 99, -253] }   # provisional: moves with the tent
+    box: { min: [-3477, 96, -257], max: [-3473, 99, -253] }   # inside the tent (camp.layout.tent)
+
+  - id: portal_1           # light combat at each weeping portal, from Act 4 on
+    location: ruined_portal_1
+    min_act: 4
+    fires: [mobs_ruined_portal_1]
+    box: { min: [-3429, 110, 109], max: [-3405, 140, 133] }
+
+  - id: portal_2
+    location: ruined_portal_2
+    min_act: 4
+    fires: [mobs_ruined_portal_2]
+    box: { min: [-3503, 88, -615], max: [-3479, 115, -591] }
+
+  - id: portal_3
+    location: ruined_portal_3
+    min_act: 4
+    fires: [mobs_ruined_portal_3]
+    box: { min: [-3671, 115, -154], max: [-3647, 140, -130] }
+
+  - id: outpost
+    location: outpost
+    min_act: 3
+    fires: [mobs_outpost]
+    box: { min: [-3698, 110, -199], max: [-3674, 135, -175] }
+
+  - id: city_deck          # she reaches the deck: respawn here from now on
+    location: ancient_city
+    fires: [city_arrive]
+    box: { min: [-3451, -35, -317], max: [-3428, -28, -298] }

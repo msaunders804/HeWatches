@@ -1,0 +1,12 @@
+{
+  "okafor_song": {
+    "subtitle": "Someone hums",
+    "sounds": [
+      {
+        "name": "minecraft:ambient/cave/cave13",
+        "volume": 0.6,
+        "pitch": 0.8
+      }
+    ]
+  }
+}

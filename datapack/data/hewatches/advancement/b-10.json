@@ -1,0 +1,19 @@
+{
+  "parent": "hewatches:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk_vein"
+    },
+    "title": "Someone else's hands",
+    "description": "",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

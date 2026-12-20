@@ -19,6 +19,13 @@ scoreboard objectives add hw_x dummy
 scoreboard objectives add hw_y dummy
 scoreboard objectives add hw_z dummy
 scoreboard objectives add hw_yaw dummy
+# Story systems (Dec 19): deaths (the Loop, the encounter), the once-a-second clock,
+# standing still (B-01: hw_still seconds, hw_px/hw_pz last position x10).
+scoreboard objectives add hw_deaths deathCount
+scoreboard objectives add hw_clock dummy
+scoreboard objectives add hw_still dummy
+scoreboard objectives add hw_px dummy
+scoreboard objectives add hw_pz dummy
 
 # A brand-new world starts at act 1, beat 0. Existing progress is kept on /reload.
 execute unless score #act story matches 1.. run function hewatches:story/set {act:1,beat:0}

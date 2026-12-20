@@ -3,11 +3,17 @@
 execute in minecraft:overworld unless score #zone.commune_enter hw_flag matches 1 as @a[gamemode=!spectator,x=-3472,y=86,z=270,dx=68,dy=26,dz=48,limit=1] at @s run function hewatches:zone/commune_enter
 execute in minecraft:overworld unless score #zone.wren_house hw_flag matches 1 as @a[gamemode=!spectator,x=-3422,y=96,z=283,dx=4,dy=8,dz=4,limit=1] at @s run function hewatches:zone/wren_house
 execute in minecraft:overworld unless score #zone.graveyard hw_flag matches 1 as @a[gamemode=!spectator,x=-3496,y=86,z=304,dx=18,dy=10,dz=14,limit=1] at @s run function hewatches:zone/graveyard
-execute in minecraft:overworld unless score #zone.lab_gate hw_flag matches 1 as @a[gamemode=!spectator,x=-3333,y=99,z=-4,dx=10,dy=9,dz=4,limit=1] at @s run function hewatches:zone/lab_gate
-execute in minecraft:overworld unless score #zone.lab_enter hw_flag matches 1 as @a[gamemode=!spectator,x=-3338,y=104,z=-38,dx=20,dy=12,dz=10,limit=1] at @s run function hewatches:zone/lab_enter
-execute in minecraft:overworld unless score #zone.containment_b hw_flag matches 1 as @a[gamemode=!spectator,x=-3333,y=98,z=-60,dx=10,dy=8,dz=10,limit=1] at @s run function hewatches:zone/containment_b
+execute in minecraft:overworld unless score #zone.spawn_leave hw_flag matches 1 as @a[gamemode=!spectator,x=-3452,y=86,z=346,dx=16,dy=14,dz=8,limit=1] at @s run function hewatches:zone/spawn_leave
+execute in minecraft:overworld unless score #zone.wheat hw_flag matches 1 as @a[gamemode=!spectator,x=-3505,y=86,z=278,dx=27,dy=14,dz=22,limit=1] at @s run function hewatches:zone/wheat
+execute in minecraft:overworld unless score #zone.lab_gate hw_flag matches 1 as @a[gamemode=!spectator,x=-3333,y=99,z=-4,dx=10,dy=13,dz=4,limit=1] at @s run function hewatches:zone/lab_gate
+execute in minecraft:overworld unless score #zone.lab_enter hw_flag matches 1 as @a[gamemode=!spectator,x=-3345,y=109,z=-26,dx=34,dy=3,dz=11,limit=1] at @s run function hewatches:zone/lab_enter
+execute in minecraft:overworld unless score #zone.lab_hall hw_flag matches 1 as @a[gamemode=!spectator,x=-3330,y=109,z=-31,dx=4,dy=3,dz=4,limit=1] at @s run function hewatches:zone/lab_hall
+execute in minecraft:overworld unless score #zone.containment_b hw_flag matches 1 as @a[gamemode=!spectator,x=-3324,y=109,z=-69,dx=13,dy=3,dz=17,limit=1] at @s run function hewatches:zone/containment_b
 execute in minecraft:overworld unless score #zone.camp_arrive hw_flag matches 1 as @a[gamemode=!spectator,x=-3484,y=93,z=-268,dx=36,dy=27,dz=30,limit=1] at @s run function hewatches:zone/camp_arrive
-execute in minecraft:overworld unless score #zone.s12_tent hw_flag matches 1 as @a[gamemode=!spectator,x=-3468,y=96,z=-257,dx=4,dy=3,dz=4,limit=1] at @s run function hewatches:zone/s12_tent
-execute in minecraft:overworld unless score #zone.test_east hw_flag matches 1 as @a[gamemode=!spectator,x=5,y=-60,z=-2,dx=4,dy=3,dz=4,limit=1] at @s run function hewatches:zone/test_east
-execute in minecraft:overworld if score #act story matches 2.. unless score #zone.test_west hw_flag matches 1 as @a[gamemode=!spectator,x=-9,y=-60,z=-2,dx=4,dy=3,dz=4,limit=1] at @s run function hewatches:zone/test_west
+execute in minecraft:overworld unless score #zone.s12_tent hw_flag matches 1 as @a[gamemode=!spectator,x=-3477,y=96,z=-257,dx=4,dy=3,dz=4,limit=1] at @s run function hewatches:zone/s12_tent
+execute in minecraft:overworld if score #act story matches 4.. unless score #zone.portal_1 hw_flag matches 1 as @a[gamemode=!spectator,x=-3429,y=110,z=109,dx=24,dy=30,dz=24,limit=1] at @s run function hewatches:zone/portal_1
+execute in minecraft:overworld if score #act story matches 4.. unless score #zone.portal_2 hw_flag matches 1 as @a[gamemode=!spectator,x=-3503,y=88,z=-615,dx=24,dy=27,dz=24,limit=1] at @s run function hewatches:zone/portal_2
+execute in minecraft:overworld if score #act story matches 4.. unless score #zone.portal_3 hw_flag matches 1 as @a[gamemode=!spectator,x=-3671,y=115,z=-154,dx=24,dy=25,dz=24,limit=1] at @s run function hewatches:zone/portal_3
+execute in minecraft:overworld if score #act story matches 3.. unless score #zone.outpost hw_flag matches 1 as @a[gamemode=!spectator,x=-3698,y=110,z=-199,dx=24,dy=25,dz=24,limit=1] at @s run function hewatches:zone/outpost
+execute in minecraft:overworld unless score #zone.city_deck hw_flag matches 1 as @a[gamemode=!spectator,x=-3451,y=-35,z=-317,dx=23,dy=7,dz=19,limit=1] at @s run function hewatches:zone/city_deck
 execute if score #zones hw_debug matches 1 run function hewatches:zone/debug_show

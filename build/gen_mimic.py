@@ -83,6 +83,15 @@ def main() -> None:
           "scoreboard players remove @e[type=minecraft:mannequin,tag=hw_mimic] hw_life 1\n"
           "execute as @e[type=minecraft:mannequin,tag=hw_mimic,scores={hw_life=..0}] run function hewatches:mimic/vanish\n")
 
+    # The Act 3 jump scare: the Mimic right behind her, then gone (hewatches:camp/scare_*).
+    write(FUNC / "gen" / "scare_summon.mcfunction",
+          "# Appear right behind the running player, facing her (run as and at her).\n"
+          "execute rotated ~ 0 positioned ^ ^ ^-1.6 run summon minecraft:mannequin ~ ~ ~ {Tags:[\"hw_scare\",\"hw_new\"],"
+          f"profile:{{texture:\"{texture}\",model:\"{m['model']}\"}},"
+          "hide_description:1b,immovable:1b,Invulnerable:1b,Silent:1b}\n"
+          "execute as @e[type=minecraft:mannequin,tag=hw_new] at @s facing entity @p eyes run tp @s ~ ~ ~ ~ 0\n"
+          "tag @e[type=minecraft:mannequin,tag=hw_new] remove hw_new\n")
+
     seen = set()
     for p in points:
         pid = p.get("id", "")

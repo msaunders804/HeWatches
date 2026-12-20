@@ -30,4 +30,7 @@ tag @a remove hw_loop_pending
 gamerule advance_time true
 time set 1000
 weather clear
-tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"new game: story reset. The next tick sets you up as she would start (in survival: at the spawn ruin).",color:"gray"}]
+# A new game is a playthrough: survival, so first_join (next tick) wakes her at the spawn ruin.
+# (first_join skips the teleport in creative, so building never yanks the builder away.)
+gamemode survival @a
+tellraw @a [{text:"[hw] ",color:"dark_aqua"},{text:"new game: story reset, survival on. Next tick you wake at the spawn ruin. /gamemode creative to build again.",color:"gray"}]

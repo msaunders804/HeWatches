@@ -21,7 +21,7 @@ Rules this guide keeps (from the bible): every clue in the game points to one cl
 ### I woke up in a ruin. Where do I go?
 - **Nudge:** Read the signs around you, all of them.
 - **Hint:** One of the signs points the way.
-- **Answer:** The sign that says HARROW'S REST points north to the commune. Walk north.
+- **Answer:** The sign that says HARROW'S REST points north to the commune. Walk north, down the hill: you can see its wall from the top, and a trail at the bottom leads to the south gate.
 
 ### What am I supposed to do in the commune?
 - **Nudge:** The people who lived here wrote things down.

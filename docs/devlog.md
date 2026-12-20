@@ -2,6 +2,15 @@
 
 Newest entry first. Each entry records where things stand and what to do next, so a new session can pick up without rereading the chat.
 
+
+## Dec 20 (later): spawn moved to the hilltop, wake beside a bed
+
+- The spawn ruin moved from just outside the south gate (z 360) to the flat top of the hill ~100 blocks south of the gate (`layout.spawn_ruin`, `world.spawn` = [-3469, 122, 419]). `commune.py spawn_ruin` clears the hill's trees (`layout.spawn_hill`) so the commune is visible from the top, clears the old ruin back to grass (`layout.spawn_ruin_old`), and builds the new one. The trail from the south gate still ends at the foot of the hill (`layout.spawn_trail_end`).
+- A brown bed in the ruin; she spawns standing beside it. Vanilla has no command to put a player in bed, so "waking in a bed" means standing up next to one. She can sleep in it (it is also a dream trigger, like any bed).
+- G-03 now hangs inside the north wall, by the way out, facing south (away from the Mimic). The Mimic's first spot (`spawn_watch`) is on the hill's brow at [-3469, 121, 404], seen when she looks back from the `spawn_leave` zone at the foot of the hill. Sign spots are shared by commune.py and gen_story.py (`spawn_sign_spots`).
+- `debug/new_game` now switches to survival so first_join teleports to the spawn (it skips the teleport in creative).
+- Ground for the new ruin was added to build/data/commune_ground.json (`extend_tops`).
+
 ## Dec 19 to 20 (dev machine): the whole game, top to bottom
 
 Goal: everything needed for a full playthrough. All locations are built in hwseed through GDMC-HTTP (0 placement errors), and every datapack function loads without errors. **Nothing at runtime has been tested yet**: the game sat on its pause menu the whole session (game time frozen), so functions never ticked. Parse-checked only. Tomorrow's playthrough is the first real test.

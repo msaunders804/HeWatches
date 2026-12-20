@@ -18,7 +18,7 @@ Writes:
 import hwconfig
 import hwbuild as hb
 import lore
-from commune import LAYOUT, tops
+from commune import spawn_sign_spots, tops
 
 CFG = hwconfig.load()
 LOCS = CFG["locations"]
@@ -62,12 +62,8 @@ def main() -> None:
             f"execute in minecraft:overworld run tp @s {x} {y} {z}"], BY)
 
     # The Loop signs, at the spawn ruin's sign spots (see commune.py step_spawn_ruin).
-    t = tops()
-    (x1, z1), (x2, z2) = LAYOUT["spawn_ruin"]["min"], LAYOUT["spawn_ruin"]["max"]
-    cx, cz = (x1 + x2) // 2, (z1 + z2) // 2
-    spots = {"G-01": (cx, t[(cx, z2)] + 2, z2 - 1, "north"), "G-02": (x2 - 1, t[(x2, cz)] + 2, cz, "west"),
-             "G-03": (cx - 3, t[(cx - 3, z1)] + 2, z1 - 1, "north")}
-    extra = (x2 - 1, t[(x2, cz + 1)] + 2, cz + 1, "west")              # G-39, beside G-38 on the tally wall
+    spots = spawn_sign_spots(tops())
+    extra = spots.pop("G-39")                                         # beside G-38 on the tally wall
     sign = lambda doc, x, y, z, f: (f"setblock {x} {y} {z} minecraft:spruce_wall_sign[facing={f}]"
                                     f"{lore.sign_nbt(lore.load(doc))} replace")
     loop = ["# The Loop: the spawn signs now speak to Subject 14."]

@@ -13,7 +13,7 @@ the same result. Back up the world before a step's first run.
       road        G-17 to G-19 along the road north
       graveyard   fenced, 24 graves, the Mollers' row and G-14, one open grave
       wheat       untended wheat field and a scarecrow
-      spawn_ruin  where she wakes; G-01 to G-04
+      spawn_ruin  where she wakes, on the hilltop: bed, G-01 to G-04 (also clears the old ruin and the hill's trees)
       decay       sculk creeping in over the north breach; removes animals
       late        writes function commune/late_signs (G-13, G-15) for after the first Mimic sighting
 
@@ -28,6 +28,7 @@ import random
 import subprocess
 import sys
 
+import hwbuild as hb
 import hwconfig
 import hwgdmc as gd
 import lore
@@ -145,7 +146,7 @@ def step_ground() -> None:
     wall = grow(LAYOUT["wall"], 3)
     rects = [wall, grow(LAYOUT["wheat"], 2), grow(LAYOUT["graveyard"], 2)]
     clear_trees(rects, "commune, wheat and graveyard")
-    clear_trees([grow(LAYOUT["spawn_ruin"], 3)], "spawn ruin")
+    clear_trees([grow(LAYOUT["spawn_hill"], 0)], "spawn hill")
     fill_lava()
     fence_pit()
 
@@ -308,6 +309,7 @@ def tops() -> dict:
     if GROUND_CACHE.exists():
         raw = json.loads(GROUND_CACHE.read_text(encoding="utf-8"))
         _tops.update({tuple(int(n) for n in k.split(",")): v for k, v in raw.items()})
+        extend_tops(grow(LAYOUT["spawn_ruin"], 4))
         return _tops
     print("  reading the ground once (saved to build/data/commune_ground.json)...")
     x1, z1, x2, z2 = area()
@@ -322,6 +324,25 @@ def tops() -> dict:
                             encoding="utf-8")
     _tops.update(t)
     return _tops
+
+
+def extend_tops(rect: tuple[int, int, int, int]) -> None:
+    """Add a region the cache does not cover yet (the spawn ruin moved to the hilltop, Dec 20):
+    read its natural ground once, ignoring trees and plants, and save it with the rest."""
+    x1, z1, x2, z2 = rect
+    if all((x, z) in _tops for x in range(x1, x2 + 1) for z in range(z1, z2 + 1)):
+        return
+    print(f"  reading the ground at {x1},{z1} to {x2},{z2} once (added to build/data/commune_ground.json)...")
+    hm = gd.heightmap(x1, z1, x2, z2, "MOTION_BLOCKING_NO_LEAVES")
+    hs = [hm(x, z) for x in range(x1, x2 + 1) for z in range(z1, z2 + 1)]
+    new: dict = {}
+    for (x, y, z), b in gd.read_blocks(x1, min(hs) - 12, z1, x2, max(hs) + 1, z2, state=False).items():
+        if hb.is_ground(b["id"]) and y > new.get((x, z), -999):
+            new[(x, z)] = y
+    for c, y in new.items():
+        _tops.setdefault(c, y)
+    GROUND_CACHE.write_text(json.dumps({f"{x},{z}": y for (x, z), y in sorted(_tops.items())},
+                                       separators=(",", ":")), encoding="utf-8")
 
 
 def surface(x: int, z: int) -> str:
@@ -719,9 +740,8 @@ def step_square() -> None:
     cells |= set(path_cells((gx - 1, gz), (gyx2 + 1, (gyz1 + gyz2) // 2), 1, av))
     wh = LAYOUT["wheat"]
     cells |= set(path_cells((gx - 1, gz), (wh["max"][0] + 1, (wh["min"][1] + wh["max"][1]) // 2), 1, av))
-    gx, gz = LAYOUT["gates"]["south"]                                # south gate down to the spawn ruin
-    sr = LAYOUT["spawn_ruin"]
-    cells |= set(path_cells((gx, gz + 1), ((sr["min"][0] + sr["max"][0]) // 2, sr["min"][1] - 2), 2, av))
+    gx, gz = LAYOUT["gates"]["south"]                                # south gate to the foot of the spawn hill
+    cells |= set(path_cells((gx, gz + 1), tuple(LAYOUT["spawn_trail_end"]), 2, av))
     n = 0
     for x, z in sorted(cells):
         if (x, z) not in t or surface(x, z) not in GROUNDISH:
@@ -830,21 +850,48 @@ def step_wheat() -> None:
     print(f"  wheat: {n} plants, untended; errors {errs}.")
 
 
+def spawn_sign_spots(t: dict) -> dict:
+    """Where the spawn ruin's signs hang: doc ID -> (x, y, z, facing). Shared with gen_story (the Loop signs).
+    She wakes facing south, so G-01 on the south wall is the first thing she sees. G-03 hangs inside the
+    north wall beside the way out, facing south: away from the Mimic's first spot on the brow to the north."""
+    (x1, z1), (x2, z2) = LAYOUT["spawn_ruin"]["min"], LAYOUT["spawn_ruin"]["max"]
+    cx, cz = (x1 + x2) // 2, (z1 + z2) // 2
+    return {"G-01": (cx, t[(cx, z2)] + 2, z2 - 1, "north"),
+            "G-02": (x2 - 1, t[(x2, cz)] + 2, cz, "west"),
+            "G-03": (cx - 3, t[(cx - 3, z1)] + 2, z1 + 1, "south"),
+            "G-39": (x2 - 1, t[(x2, cz + 1)] + 2, cz + 1, "west")}   # the Loop only: beside G-38 on the tally wall
+
+
+def clear_old_spawn_ruin(plan: Plan, t: dict) -> None:
+    """The first spawn ruin (until Dec 20) goes back to a grassy patch: walls, signs, campfire gone."""
+    old = LAYOUT["spawn_ruin_old"]
+    (x1, z1), (x2, z2) = old["min"], old["max"]
+    for x, z in cols({"min": [x1 - 3, z1 - 3], "max": [x2 + 3, z2 + 3]}):
+        if (x, z) not in t:
+            continue
+        plan.fill(x, t[(x, z)] + 1, z, x, t[(x, z)] + 5, z, "air")
+        if x1 <= x <= x2 and z1 <= z <= z2:
+            plan.set(x, t[(x, z)], z, "grass_block", {"snowy": False})
+
+
 def step_spawn_ruin() -> None:
+    clear_trees([grow(LAYOUT["spawn_hill"], 0)], "spawn hill")
     rng = random.Random(SEED + 7)
     plan = Plan()
     t = tops()
+    clear_old_spawn_ruin(plan, t)
     sr = LAYOUT["spawn_ruin"]
     (x1, z1), (x2, z2) = sr["min"], sr["max"]
     cx, cz = (x1 + x2) // 2, (z1 + z2) // 2
+    spots = spawn_sign_spots(t)
     stone = [("cobblestone", 45), ("mossy_cobblestone", 35), ("stone", 10), ("andesite", 10)]
     for x, z in cols(sr):
         plan.fill(x, t[(x, z)] + 1, z, x, t[(x, z)] + 5, z, "air")
-        if x not in (x1, x2) and z not in (z1, z2) and rng.random() < 0.35:
+        if x not in (x1, x2) and z not in (z1, z2) and rng.random() < 0.35 and (x, z) != (cx, cz):
             plan.set(x, t[(x, z)], z, rng.choice(["cobblestone", "gravel", "mossy_cobblestone"]))
     must = {(cx, z2): 3, (cx - 1, z2): 2, (cx + 1, z2): 2,          # G-01, the first thing she sees (she wakes facing south)
             (x2, cz): 3, (x2, cz - 1): 2, (x2, cz + 1): 2,          # G-02, tally marks
-            (cx - 3, z1): 2, (cx - 2, z1): 2}                        # G-03, read only when looking back
+            (cx - 3, z1): 3, (cx - 4, z1): 2, (cx - 2, z1): 2}      # G-03, inside the north wall by the way out
     for x, z in cols(sr):
         if x not in (x1, x2) and z not in (z1, z2):
             continue
@@ -854,11 +901,13 @@ def step_spawn_ruin() -> None:
         h = max(h, must.get((x, z), 0))
         for dy in range(1, h + 1):
             plan.set(x, t[(x, z)] + dy, z, pick(rng, stone))
-    for doc_id, sx, sz, facing, wall in (("G-01", cx, z2 - 1, "north", (cx, z2)),
-                                         ("G-02", x2 - 1, cz, "west", (x2, cz)),
-                                         ("G-03", cx - 3, z1 - 1, "north", (cx - 3, z1))):
-        plan.set(sx, t[wall] + 2, sz, "spruce_wall_sign", {"facing": facing, "waterlogged": False},
+    for doc_id in ("G-01", "G-02", "G-03"):
+        sx, sy, sz, facing = spots[doc_id]
+        plan.set(sx, sy, sz, "spruce_wall_sign", {"facing": facing, "waterlogged": False},
                  lore.sign_nbt(lore.load(doc_id)))
+    bx = cx - 1                                                      # the bed she wakes beside, head north
+    plan.set(bx, t[(bx, cz)] + 1, cz, "brown_bed", {"facing": "north", "part": "head", "occupied": False})
+    plan.set(bx, t[(bx, cz + 1)] + 1, cz + 1, "brown_bed", {"facing": "north", "part": "foot", "occupied": False})
     plan.set(cx + 2, t[(cx + 2, cz + 2)] + 1, cz + 2, "campfire",
              {"lit": False, "signal_fire": False, "facing": "north", "waterlogged": False})
     plan.set(x1 + 1, t[(x1 + 1, z2 - 1)] + 1, z2 - 1, "cobweb")
@@ -867,7 +916,11 @@ def step_spawn_ruin() -> None:
     plan.set(px, t[(px, pz)] + 2, pz, "spruce_sign", {"rotation": ROTATION["east"], "waterlogged": False},
              lore.sign_nbt(lore.load("G-04")))
     errs = plan.place()
-    print(f"  spawn ruin: broken walls, cold campfire, signs G-01 to G-04; errors {errs}.")
+    sx, sy, sz = CFG["world"]["spawn"]
+    if (sx, sz) != (cx, cz) or sy != t[(cx, cz)] + 1:
+        print(f"  NOTE: world.spawn in config should be [{cx}, {t[(cx, cz)] + 1}, {cz}] (beside the bed).")
+    print(f"  spawn ruin: old ruin cleared; hilltop ruin with a bed, cold campfire, signs G-01 to G-04;"
+          f" errors {errs}.")
 
 
 # ---------------------------------------------------------------- decay and late signs

@@ -16,7 +16,7 @@ gdmc:
 
 world:
   seed: -237052265226582530   # chosen on Chunkbase (Java 1.21.11), Dec 12
-  spawn: [-3445, 93, 360]   # proposed: the spawn ruin, about 40 blocks south of the commune's south gate
+  spawn: [-3469, 122, 419]  # the spawn ruin on the hilltop, beside the bed (moved Dec 20); she wakes facing south
 
 # Values injected into lore at build time. Keep the real ones out of git:
 # put them in config/world.local.yaml (gitignored), which overrides this block.
@@ -40,9 +40,9 @@ mimic:
     - id: ridge            # "the ridge past the wheat" (W-02, W-04): seen from the wheat and the graveyard, ~56 blocks
       pos: [-3544, 99, 332]
       note: the ridge past the wheat
-    - id: spawn_watch      # first sighting, behind her at spawn (G-03 faces away from it), ~45 blocks
-      pos: [-3463, 114, 401]
-      note: behind the spawn ruin
+    - id: spawn_watch      # first sighting: on the hill's brow above the ruin, seen when she looks back (G-03 faces away from it), ~35 blocks
+      pos: [-3469, 121, 404]
+      note: the brow of the spawn hill
     - id: lab_hall         # "at the end of a hallway": the lab corridor's far end, ~35 blocks from its south end
       pos: [-3328, 109, -65]
       note: the far end of the lab corridor
@@ -97,7 +97,10 @@ locations:
         G-17: [-3430, 250]
         G-18: [-3428, 215]
         G-19: [-3420, 175]
-      spawn_ruin:  { min: [-3450, 355], max: [-3440, 365] }   # where she wakes; G-01 to G-04
+      spawn_ruin:  { min: [-3474, 414], max: [-3464, 424] }   # where she wakes, on the hilltop ~100 blocks south of the gate; bed, G-01 to G-04
+      spawn_ruin_old: { min: [-3450, 355], max: [-3440, 365] } # the first spawn ruin (Dec 13 to 20): cleared back to grass
+      spawn_trail_end: [-3445, 353]                           # the trail from the south gate ends here, at the foot of the hill
+      spawn_hill:  { min: [-3488, 400], max: [-3450, 438] }   # trees cleared so the hilltop looks down on the commune
       fill_lava:   { min: [-3455, 323], max: [-3443, 331] }   # lava pool on the path from spawn: fill it
       fence_pit:   { min: [-3469, 243], max: [-3453, 269] }   # the pit north-west of the wall: fence it
 
@@ -296,10 +299,10 @@ trigger_zones:
     fires: [B-05]
     box: { min: [-3496, 86, 304], max: [-3478, 96, 318] }    # layout.graveyard
 
-  - id: spawn_leave        # walking out of the spawn ruin, north: the first sighting, behind her
+  - id: spawn_leave        # down the spawn hill, north: the first sighting, behind her on the brow (30+ blocks)
     location: commune
     fires: [mimic_spawn]
-    box: { min: [-3452, 86, 346], max: [-3436, 100, 354] }
+    box: { min: [-3495, 88, 362], max: [-3430, 112, 378] }
 
   - id: wheat              # the wheat field, toward the ridge (W-02: "on the ridge past the wheat")
     location: commune

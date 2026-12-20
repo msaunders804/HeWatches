@@ -3,7 +3,7 @@
 execute in minecraft:overworld unless score #zone.commune_enter hw_flag matches 1 as @a[gamemode=!spectator,x=-3472,y=86,z=270,dx=68,dy=26,dz=48,limit=1] at @s run function hewatches:zone/commune_enter
 execute in minecraft:overworld unless score #zone.wren_house hw_flag matches 1 as @a[gamemode=!spectator,x=-3422,y=96,z=283,dx=4,dy=8,dz=4,limit=1] at @s run function hewatches:zone/wren_house
 execute in minecraft:overworld unless score #zone.graveyard hw_flag matches 1 as @a[gamemode=!spectator,x=-3496,y=86,z=304,dx=18,dy=10,dz=14,limit=1] at @s run function hewatches:zone/graveyard
-execute in minecraft:overworld unless score #zone.spawn_leave hw_flag matches 1 as @a[gamemode=!spectator,x=-3452,y=86,z=346,dx=16,dy=14,dz=8,limit=1] at @s run function hewatches:zone/spawn_leave
+execute in minecraft:overworld unless score #zone.spawn_leave hw_flag matches 1 as @a[gamemode=!spectator,x=-3495,y=88,z=362,dx=65,dy=24,dz=16,limit=1] at @s run function hewatches:zone/spawn_leave
 execute in minecraft:overworld unless score #zone.wheat hw_flag matches 1 as @a[gamemode=!spectator,x=-3505,y=86,z=278,dx=27,dy=14,dz=22,limit=1] at @s run function hewatches:zone/wheat
 execute in minecraft:overworld unless score #zone.lab_gate hw_flag matches 1 as @a[gamemode=!spectator,x=-3333,y=99,z=-4,dx=10,dy=13,dz=4,limit=1] at @s run function hewatches:zone/lab_gate
 execute in minecraft:overworld unless score #zone.lab_enter hw_flag matches 1 as @a[gamemode=!spectator,x=-3345,y=109,z=-26,dx=34,dy=3,dz=11,limit=1] at @s run function hewatches:zone/lab_enter
